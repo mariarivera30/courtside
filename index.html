@@ -29,7 +29,7 @@ main{max-width:900px;padding:0 clamp(.75rem,3vw,1.5rem) 2rem}
 .app-brand h1{font-size:clamp(1.5rem,5vw,2rem);margin:0;letter-spacing:-.045em}
 #saveState{margin-left:auto;font-size:.75rem;max-width:14ch;text-align:right;line-height:1.2}
 .main-nav,.sub-nav{display:grid;gap:.25rem;margin:0}
-.main-nav{grid-template-columns:repeat(3,minmax(0,1fr));background:#e6edf5;padding:.25rem;border-radius:.85rem}
+.main-nav{grid-template-columns:repeat(4,minmax(0,1fr));background:#e6edf5;padding:.25rem;border-radius:.85rem}
 .main-nav button,.sub-nav button{border:0;background:transparent;padding:.4rem .15rem;font-weight:650;white-space:nowrap}
 .main-nav button{font-size:clamp(.78rem,3.5vw,1rem)}
 .main-nav button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #132d5220}
@@ -84,7 +84,15 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 .practice-player-card summary{font-size:.875rem;padding:.2rem 0;min-height:32px}
 .practice-player-card fieldset{padding:.35rem 0 0}
 #playerExercise{max-width:30rem}
-#timerSegment{display:block}</style>
+#timerSegment{display:block}
+.attendance-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.attendance-settings input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;margin-top:.2rem;padding:.4rem;border:1px solid #a6b4c3;border-radius:.45rem;background:white;color:var(--ink);font:inherit}
+#attendanceSummary{padding:.55rem .65rem;margin:.8rem 0 .25rem;border-radius:.5rem;background:#edf3fa;color:var(--accent);font-weight:650}
+.attendance-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(8.6rem,auto);gap:.55rem;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--line)}
+.attendance-row label{overflow-wrap:anywhere}
+.attendance-row select{margin:0;min-height:44px}
+@media(max-width:340px){.main-nav button{font-size:.75rem}}
+</style>
 <main>
 <div class="app-top">
 <header class="app-brand">
@@ -95,6 +103,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <nav class="main-nav" aria-label="Main navigation">
  <button type="button" id="practiceNav" aria-pressed="true">Practice</button>
  <button type="button" data-view="games" aria-pressed="false">Game day</button>
+ <button type="button" data-view="attendance" aria-pressed="false">Attendance</button>
  <button type="button" data-view="history" aria-pressed="false">History</button>
 </nav>
 </div>
@@ -179,6 +188,19 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <p><button type="button" id="undoPoints">Undo last basket</button></p>
 <p id="scoreLog" class="score-log" aria-live="polite"></p></div>
 <div class="tablewrap"><table id="pointTable" aria-label="Points by period"></table></div></div>
+</section>
+<section class="panel no-print" id="attendance" hidden>
+<h2>Practice attendance</h2>
+<p class="small">Weekly practice slots. Enter replies as they come in.</p>
+<label for="attendanceWeek">Practice week</label>
+<select id="attendanceWeek"></select>
+<div class="attendance-settings">
+ <label for="attendanceDate">Practice date<input type="date" id="attendanceDate"></label>
+ <label for="attendanceTime">Time <span class="small">(optional)</span><input type="time" id="attendanceTime"></label>
+</div>
+<p id="attendanceSummary" class="small" role="status"></p>
+<div id="attendancePlayers"></div>
+<div class="game-actions"><button type="button" id="addAttendanceWeek">Add next week</button></div>
 </section>
 <section class="panel no-print" id="history" hidden>
 <h2>Game and practice history</h2>
@@ -1441,4 +1463,89 @@ document.addEventListener('visibilitychange', () => {
 });
 setInterval(() => { if (!document.hidden) accountVisibleTime(performance.now()); },15000);
 showAutomaticBackups();
+
+const firstAttendanceWeek = '2026-12-08';
+const lastRegularAttendanceWeek = '2027-03-09';
+const attendanceOptions = [['','No reply'],['yes','Confirmed'],['no','Unavailable'],['maybe','Maybe']];
+const attendanceDateFormat = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const attendanceWeek = document.querySelector('#attendanceWeek');
+const attendanceDate = document.querySelector('#attendanceDate');
+const attendanceTime = document.querySelector('#attendanceTime');
+const attendancePlayers = document.querySelector('#attendancePlayers');
+const attendanceSummary = document.querySelector('#attendanceSummary');
+function nextPracticeWeek(key) {
+ const date = new Date(key + 'T00:00:00Z');
+ date.setUTCDate(date.getUTCDate() + 7);
+ return date.toISOString().slice(0,10);
+}
+function attendanceWeeks(saved) {
+ const weeks = [];
+ for (let key=firstAttendanceWeek;key<=lastRegularAttendanceWeek;key=nextPracticeWeek(key)) weeks.push(key);
+ return [...new Set([...weeks,...Object.keys(saved).filter(key=>/^\d{4}-\d{2}-\d{2}$/.test(key))])].sort();
+}
+function attendanceRecords() {
+ return data.practiceAttendance || {};
+}
+function renderAttendance(preferredWeek) {
+ const saved = attendanceRecords();
+ const weeks = attendanceWeeks(saved);
+ const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+ const desired = preferredWeek || attendanceWeek.value;
+ attendanceWeek.replaceChildren(...weeks.map(week => new Option('Week of ' + attendanceDateFormat.format(new Date(week+'T00:00:00Z')),week)));
+ attendanceWeek.value = weeks.includes(desired) ? desired :
+  weeks.find(week=>(saved[week]?.date || week)>=today) || weeks.at(-1);
+ renderAttendanceWeek();
+}
+function attendanceEntry() {
+ return attendanceRecords()[attendanceWeek.value] || {};
+}
+function updateAttendance(changes) {
+ const week = attendanceWeek.value;
+ const saved = attendanceRecords();
+ save('practiceAttendance',{...saved,[week]:{...attendanceEntry(),...changes}});
+}
+function showAttendanceSummary() {
+ const replies = attendanceEntry().replies || {};
+ const count = value => Object.values(replies).filter(reply=>reply===value).length;
+ attendanceSummary.textContent = count('yes') + ' confirmed · ' + count('no') + ' unavailable · ' +
+  count('maybe') + ' maybe · ' + (7-count('yes')-count('no')-count('maybe')) + ' no reply';
+}
+function renderAttendanceWeek() {
+ const entry = attendanceEntry();
+ attendanceDate.value = entry.date || attendanceWeek.value;
+ attendanceTime.value = entry.time || '';
+ attendancePlayers.replaceChildren();
+ for (let slot=1;slot<=7;slot++) {
+  const row = document.createElement('div');
+  row.className = 'attendance-row';
+  const label = document.createElement('label');
+  const select = document.createElement('select');
+  select.id = 'rsvp-player-' + slot;
+  label.htmlFor = select.id;
+  label.textContent = data[slot + '-name'] || 'Player ' + slot;
+  select.replaceChildren(...attendanceOptions.map(([value,title])=>new Option(title,value)));
+  select.value = entry.replies?.[slot] || '';
+  select.addEventListener('change', () => {
+   updateAttendance({replies:{...attendanceEntry().replies,[slot]:select.value}});
+   showAttendanceSummary();
+  });
+  row.append(label,select);
+  attendancePlayers.append(row);
+ }
+ showAttendanceSummary();
+}
+document.querySelector('[data-view="attendance"]').addEventListener('click',()=>renderAttendance());
+attendanceWeek.addEventListener('change',renderAttendanceWeek);
+attendanceDate.addEventListener('change',()=>{
+ updateAttendance({date:attendanceDate.value});
+ if(!attendanceDate.value) attendanceDate.value=attendanceWeek.value;
+});
+attendanceTime.addEventListener('change',()=>updateAttendance({time:attendanceTime.value}));
+document.querySelector('#addAttendanceWeek').addEventListener('click',()=>{
+ const saved=attendanceRecords();
+ const next=nextPracticeWeek(attendanceWeeks(saved).at(-1));
+ save('practiceAttendance',{...saved,[next]:{}});
+ renderAttendance(next);
+ attendanceWeek.focus();
+});
 </script>
