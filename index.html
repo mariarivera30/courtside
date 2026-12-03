@@ -29,7 +29,7 @@ main{max-width:900px;padding:0 clamp(.75rem,3vw,1.5rem) 2rem}
 .app-brand h1{font-size:clamp(1.5rem,5vw,2rem);margin:0;letter-spacing:-.045em}
 #saveState{margin-left:auto;font-size:.75rem;max-width:14ch;text-align:right;line-height:1.2}
 .main-nav,.sub-nav{display:grid;gap:.25rem;margin:0}
-.main-nav{grid-template-columns:repeat(4,minmax(0,1fr));background:#e6edf5;padding:.25rem;border-radius:.85rem}
+.main-nav{grid-template-columns:repeat(3,minmax(0,1fr));background:#e6edf5;padding:.25rem;border-radius:.85rem}
 .main-nav button,.sub-nav button{border:0;background:transparent;padding:.4rem .15rem;font-weight:650;white-space:nowrap}
 .main-nav button{font-size:clamp(.78rem,3.5vw,1rem)}
 .main-nav button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #132d5220}
@@ -74,6 +74,16 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 .home-practice-link{display:grid;place-items:center;color:var(--ink);min-height:44px;padding:.35rem .15rem;font-size:.875rem;font-weight:650;text-decoration:none;border-radius:.45rem;white-space:nowrap}
 .home-practice-link:hover,.home-practice-link:focus-visible{background:#e6eef9;color:var(--accent)}
 }
+
+#playerJump{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0 .85rem}
+#playerJump button{font-size:.875rem;padding:.35rem .62rem;max-width:100%;overflow-wrap:anywhere}
+#tracker #players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.65rem;margin-top:.7rem}
+.practice-player-card{padding:.65rem .75rem;scroll-margin-top:8rem}
+.practice-player-card h3{font-size:1rem;margin:0 0 .45rem}
+.practice-player-card [data-player-note]{font-size:1rem;min-height:4rem}
+.practice-player-card summary{font-size:.875rem;padding:.2rem 0;min-height:32px}
+.practice-player-card fieldset{padding:.35rem 0 0}
+#playerExercise{max-width:30rem}
 </style>
 <main>
 <div class="app-top">
@@ -86,7 +96,6 @@ input[type=text],textarea,select{border-color:#a6b4c3}
  <button type="button" id="practiceNav" aria-pressed="true">Practice</button>
  <button type="button" data-view="games" aria-pressed="false">Game day</button>
  <button type="button" data-view="history" aria-pressed="false">History</button>
- <button type="button" data-view="vocabulary" aria-pressed="false">Vocabulary</button>
 </nav>
 </div>
 <nav class="sub-nav" id="practiceNavTabs" aria-label="Practice navigation">
@@ -108,8 +117,9 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <div class="tablewrap"><table aria-label="Practice participation rotation"><thead><tr><th scope="col">Round</th><th scope="col">Rests</th><th scope="col">Starts with the ball</th><th scope="col">Done</th></tr></thead><tbody id="participationRounds"></tbody></table></div>
 <p class="small">Mark each player when she gets a touch during play. If someone hasn’t touched the ball yet, start the next possession with her.</p>
 <div id="participationTouches" class="touches"></div></details></section>
-<section class="panel" id="tracker" hidden><h2>Player observations</h2><p class="small">7 players · Tap a name to open her notes and jersey number.</p>
-<p class="small">Leave skills you haven’t seen blank. Use “With cue” when a reminder helped and “Independent” when she did it on her own.</p><details class="no-print"><summary>Import roster CSV</summary><label for="rosterImport">Roster CSV</label><input id="rosterImport" type="file" accept=".csv,text/csv"><p class="small" id="importStatus" role="status">Enter the roster below or restore your Courtside backup. Jersey numbers are optional.</p></details><div id="players" class="players"></div></section>
+<section class="panel" id="tracker" hidden><h2>Player notes</h2><p id="playerPracticeContext" class="small"></p>
+<label for="playerExercise">Notes for</label><select id="playerExercise"></select>
+<div id="playerJump" aria-label="Jump to a player"></div><details class="no-print"><summary>Import roster CSV</summary><label for="rosterImport">Roster CSV</label><input id="rosterImport" type="file" accept=".csv,text/csv"><p class="small" id="importStatus" role="status">Enter the roster below or restore your Courtside backup. Jersey numbers are optional.</p></details><div id="players" class="players"></div></section>
 <section class="panel" id="review" hidden><h2>Plan the next practice</h2>
 <div class="hint"><strong>Match the drill to what you saw</strong><ul>
 <li>Loses the ball while moving → walking dribble and stop.</li>
@@ -178,14 +188,6 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 </div>
 <div id="historyReport"></div>
 </section>
-<section class="panel no-print" id="vocabulary" hidden>
-<h2>Basketball vocabulary</h2>
-<p class="small">Busca un término en español o inglés y lee la frase que puedes usar en la cancha.</p>
-<label for="vocabSearch">Buscar en español o inglés</label><input type="text" id="vocabSearch" placeholder="Pase picado, rebound, spread out…" autocomplete="off">
-<p id="vocabEmpty" role="status" hidden>No se encontraron términos.</p>
-<div class="vocab-group"><h3>Destrezas y términos</h3><div class="tablewrap"><table class="vocab-table"><thead><tr><th scope="col">Español</th><th scope="col">English</th><th scope="col">What to say</th></tr></thead><tbody><tr><td>Botar el balón / driblar</td><td>Dribble</td><td>“Dribble with your left hand.”</td></tr><tr><td>Manejo del balón</td><td>Ball handling</td><td>“Keep the ball low and your eyes up.”</td></tr><tr><td>Cambio de mano por el frente</td><td>Crossover</td><td>“Cross the ball over to your other hand.”</td></tr><tr><td>Parada en un tiempo</td><td>Jump stop</td><td>“Land on both feet at the same time.”</td></tr><tr><td>Pie de pivote</td><td>Pivot foot</td><td>“Keep your pivot foot down as you turn.”</td></tr><tr><td>Pase de pecho</td><td>Chest pass</td><td>“Step toward your teammate and pass.”</td></tr><tr><td>Pase picado / de rebote</td><td>Bounce pass</td><td>“Bounce it to your teammate.”</td></tr><tr><td>Recibir el balón</td><td>Catch the ball</td><td>“Show your hands before you catch.”</td></tr><tr><td>Desmarcarse</td><td>Get open</td><td>“Move into open space.”</td></tr><tr><td>Línea de pase</td><td>Passing lane</td><td>“Move where your teammate can see you.”</td></tr><tr><td>Cortar hacia el aro</td><td>Cut to the basket</td><td>“Pass, then cut to the basket.”</td></tr><tr><td>Espaciamiento</td><td>Spacing</td><td>“Spread out. Give each other room.”</td></tr><tr><td>Tiro en bandeja / güira</td><td>Layup</td><td>“Aim for the top corner of the square.”</td></tr><tr><td>Tiro libre</td><td>Free throw</td><td>“Step up to the free-throw line.”</td></tr><tr><td>Seguimiento del tiro</td><td>Follow-through</td><td>“Reach up and hold your follow-through.”</td></tr><tr><td>Rebote</td><td>Rebound</td><td>“Go get the rebound.”</td></tr><tr><td>Bloquear el rebote</td><td>Box out</td><td>“Get between your player and the basket.”</td></tr><tr><td>Marcar a una jugadora</td><td>Guard a player</td><td>“Find your player and stay with her.”</td></tr><tr><td>Desplazamiento lateral defensivo</td><td>Defensive slide</td><td>“Slide your feet. Stay low.”</td></tr><tr><td>Defensa de ayuda</td><td>Help defense</td><td>“Help if your teammate gets beat.”</td></tr><tr><td>Pasos / caminar</td><td>Traveling</td><td>“Watch your feet when you pick up the ball.”</td></tr><tr><td>Doble drible</td><td>Double dribble</td><td>“Once you stop dribbling, pass or shoot.”</td></tr><tr><td>Saque de banda o de fondo</td><td>Inbound pass</td><td>“Inbound the ball from the sideline.”</td></tr><tr><td>Línea de fondo / línea lateral</td><td>Baseline / sideline</td><td>“Line up on the baseline.”</td></tr><tr><td>La pintura / la zona pintada</td><td>The paint / the lane</td><td>“Start just outside the paint.”</td></tr><tr><td>Tiempo muerto</td><td>Timeout</td><td>“Come to the bench for a timeout.”</td></tr><tr><td>Sustitución / cambio</td><td>Substitution / sub</td><td>“You’re in at the next whistle.”</td></tr></tbody></table></div></div>
-<div class="vocab-group"><h3>Frases para la cancha</h3><div class="tablewrap"><table class="vocab-table"><thead><tr><th scope="col">Español</th><th scope="col">What to say in English</th></tr></thead><tbody><tr><td>Cuando aplauda, paren y mírenme.</td><td>“When I clap, freeze and look at me.”</td></tr><tr><td>Hagan parejas.</td><td>“Find a partner.”</td></tr><tr><td>Formen dos filas.</td><td>“Make two lines.”</td></tr><tr><td>Cambien de lado.</td><td>“Switch sides.”</td></tr><tr><td>Cambien de mano.</td><td>“Switch hands.”</td></tr><tr><td>Hagan una ronda más.</td><td>“One more round.”</td></tr><tr><td>Miren al frente.</td><td>“Eyes up.”</td></tr><tr><td>Pide el balón.</td><td>“Call for the ball.”</td></tr><tr><td>Muestra las manos.</td><td>“Show your hands.”</td></tr><tr><td>Pasa y muévete.</td><td>“Pass and move.”</td></tr><tr><td>Sepárense.</td><td>“Spread out.”</td></tr><tr><td>Baja el centro de gravedad y mueve los pies.</td><td>“Stay low and move your feet.”</td></tr><tr><td>Levanten las manos.</td><td>“Hands up.”</td></tr><tr><td>Regresen rápido a defender.</td><td>“Hustle back on defense.”</td></tr><tr><td>Tú entras. Tú descansas esta ronda.</td><td>“You’re in. You’re sitting this round.”</td></tr><tr><td>Tomen agua y regresen al centro.</td><td>“Grab some water and meet me at center court.”</td></tr><tr><td>Sigan jugando.</td><td>“Keep playing.”</td></tr><tr><td>Buena decisión al pasarle a tu compañera.</td><td>“Good read. Nice pass to your teammate.”</td></tr><tr><td>Me gustó cómo te moviste para recibir.</td><td>“Nice job moving into open space.”</td></tr><tr><td>Nos reunimos al centro.</td><td>“Bring it in.”</td></tr></tbody></table></div></div>
-</section>
 <details class="panel backup-panel no-print">
 <summary>Backups &amp; restore</summary>
 <h3>Automatic backups</h3>
@@ -202,16 +204,16 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 'use strict';
 const drills = [
  ['0–4','Team huddle','Introduce everyone and practice freezing on one clap.','“When I clap, freeze and look at me.”','Notice who responds to the signal and who benefits from a demonstration.'],
- ['4–8','Warm-up and jump stops','Jog, shuffle, then walk into a two-foot stop on the clap.','“Land on both feet.” · Cae con ambos pies.','Can they land balanced?'],
- ['8–12','Right- and left-hand dribbling','Dribble in place for 20 seconds per hand. Repeat or switch with a partner.','“Keep it low. Eyes up.” · Mantén el balón bajo. Mira al frente.','Compare control with each hand.'],
- ['12–17','Red Light, Green Light','Walk and dribble on green. Stop on two feet and hold the ball on red. Start each round as a new turn.','“Stop and hold.” · Para y sujeta el balón.','Can they stop while keeping control?'],
+ ['4–8','Warm-up and jump stops','Jog, shuffle, then walk into a two-foot stop on the clap.','“Land on both feet.”','Can they land balanced?'],
+ ['8–12','Right- and left-hand dribbling','Dribble in place for 20 seconds per hand. Repeat or switch with a partner.','“Keep it low. Eyes up.”','Compare control with each hand.'],
+ ['12–17','Red Light, Green Light','Walk and dribble on green. Stop on two feet and hold the ball on red. Start each round as a new turn.','“Stop and hold.”','Can they stop while keeping control?'],
  ['17–19','Water break','Set up two pairs and one triangle for passing.','',''],
- ['19–25','Chest and bounce passes','Start 5–6 feet apart. Try five chest passes and five bounce passes. Reverse direction in the triangle.','“Show your hands.” · Muestra las manos.','Are passes easy to catch? Are receivers ready?'],
- ['25–31','Pass, move, and get open','Have the receiver move to an open spot before the pass. In the triangle, one player shadows the receiver. Rotate roles.','“Get open.” · Desmárcate.','Can they move into a clear passing lane?'],
- ['31–40','Close-range shooting','Use two short lines and alternate sides. Each shooter rebounds her own shot. Switch lines halfway.','“Start close. Reach up.” · Empieza cerca. Extiéndete hacia arriba.','Can they reach the rim while staying balanced?'],
+ ['19–25','Chest and bounce passes','Start 5–6 feet apart. Try five chest passes and five bounce passes. Reverse direction in the triangle.','“Show your hands.”','Are passes easy to catch? Are receivers ready?'],
+ ['25–31','Pass, move, and get open','Have the receiver move to an open spot before the pass. In the triangle, one player shadows the receiver. Rotate roles.','“Get open.”','Can they move into a clear passing lane?'],
+ ['31–40','Close-range shooting','Use two short lines and alternate sides. Each shooter rebounds her own shot. Switch lines halfway.','“Start close. Reach up.”','Can they reach the rim while staying balanced?'],
  ['40–42','Water and teams','Make two teams of three and pick a rotation order for all seven players.','',''],
  ['42–48','3-on-3 scrimmage','Start at the top. Use the equal participation chart below and rotate every two minutes. Watch a few possessions before coaching.','','Who gets touches? Do they crowd the ball or spread out?'],
- ['48–57','3-on-3 with one cue','Continue the same rotation. Choose one cue based on what you saw and watch the next few possessions.','“Spread out.” · Sepárense. Or “Pass and move.” · Pasa y muévete.','Does the cue help? Does the behavior continue without a reminder?'],
+ ['48–57','3-on-3 with one cue','Continue the same rotation. Choose one cue based on what you saw and watch the next few possessions.','“Spread out.” Or “Pass and move.”','Does the cue help? Does the behavior continue without a reminder?'],
  ['57–60','Huddle and home challenge','Praise one specific action. Offer three rounds of 20 seconds of dribbling per hand as an optional home challenge.','','Ask which hand felt easier.']
 ];
 const storageKey = 'courtside-first-practice-v1';
@@ -228,6 +230,13 @@ const practices = Array.isArray(data.practices) ? data.practices : [];
 const practiceSelect = document.querySelector('#practiceSelect');
 let selectedPractice = practices.find(plan => plan.id === data.selectedPractice) || null;
 const sessionKey = key => selectedPractice ? 'practice-' + selectedPractice.id + '-' + key : key;
+function englishPracticeCue(cue = '') {
+ // Earlier Courtside exports separated an English cue and its Spanish translation with a middle dot.
+ return cue.split(' · ', 1)[0].trim();
+}
+function englishPracticeStep([time, title, setup, cue, watch]) {
+ return [time, title, setup, englishPracticeCue(cue), watch];
+}
 function renderPractice() {
  const steps = selectedPractice?.steps || drills;
  practiceSelect.replaceChildren(new Option('First practice',''), ...practices.map(plan => new Option(plan.title,plan.id)));
@@ -245,7 +254,7 @@ function renderPractice() {
   const count = list.querySelectorAll('input:checked').length;
   document.querySelector('#progress').textContent = count + ' of ' + steps.length + ' activities complete';
  };
- steps.forEach(([time,title,how,cue,watch], index) => {
+ steps.map(englishPracticeStep).forEach(([time,title,how,cue,watch], index) => {
   const row = document.createElement('div');
   row.className = 'drill';
   row.innerHTML = '<input type="checkbox"><details><summary><span></span><strong></strong></summary><p class="instructions"></p></details>';
@@ -279,40 +288,80 @@ function addField(parent, labelText, key, type, options = []) {
  options.forEach(([value, title]) => input.add(new Option(title, value)));
  input.dataset.field = key;
  input.value = data[key] ?? '';
- input.addEventListener('input', () => save(isPracticeField(input) ? sessionKey(key) : key, input.value));
+ input.addEventListener('input', () => {
+  const field = input.dataset.field;
+  save(isPracticeField(input) ? sessionKey(field) : field, input.value);
+ });
  label.append(input);
  parent.append(label);
+ return input;
 }
 function isPracticeField(input) {
  return Boolean(input.closest('#reviewFields')) || Boolean(input.closest('#players') && !/-(name|jersey)$/.test(input.dataset.field));
 }
+const exercisePicker = document.querySelector('#playerExercise');
+const playerJump = document.querySelector('#playerJump');
+function playerNoteKey(slot, exercise) {
+ return exercise === '' ? slot + '-note' : slot + '-exercise-note-' + exercise;
+}
+function loadPlayerNotes() {
+ document.querySelectorAll('#players [data-player-note]').forEach(input => {
+  const key = playerNoteKey(input.dataset.playerNote,exercisePicker.value);
+  input.dataset.field = key;
+  input.value = data[sessionKey(key)] ?? '';
+ });
+}
 function updatePracticeFields() {
- document.querySelectorAll('#players [data-field], #reviewFields [data-field]').forEach(input => {
+ const steps = selectedPractice?.steps || drills;
+ document.querySelector('#playerPracticeContext').textContent = selectedPractice?.title || 'First practice';
+ exercisePicker.replaceChildren(new Option('Entire practice',''),...steps.map(([time,title],index) =>
+  new Option(time + ' min · ' + title, String(index))));
+ exercisePicker.value = '';
+ loadPlayerNotes();
+ document.querySelectorAll('#players [data-field]:not([data-player-note]), #reviewFields [data-field]').forEach(input => {
   if (isPracticeField(input)) input.value = data[sessionKey(input.dataset.field)] ?? '';
  });
 }
+exercisePicker.addEventListener('change',loadPlayerNotes);
+function showPlayerCardName(slot,name) {
+ const display = name || 'Player ' + slot;
+ document.querySelector('#practice-player-' + slot + ' h3').textContent = display;
+ const jump = playerJump.querySelector('[data-jump-player="' + slot + '"]');
+ jump.textContent = display;
+ jump.setAttribute('aria-label','Take notes for ' + display);
+}
 const ratings = [['','Unobserved'],['practice','Needs reps'],['cue','With cue'],['independent','Independent']];
 for (let i = 1; i <= 7; i++) {
+ const card = document.createElement('article');
+ card.className = 'player-card practice-player-card';
+ card.id = 'practice-player-' + i;
+ card.append(document.createElement('h3'));
+ const note = addField(card, 'Quick note', i + '-note', 'textarea');
+ note.dataset.playerNote = String(i);
+ note.placeholder = 'What did you notice?';
  const disclosure = document.createElement('details');
- disclosure.className = 'player-card';
  const summary = document.createElement('summary');
- const heading = document.createElement('span');
- heading.textContent = data[i + '-name'] || 'Player ' + i;
- summary.append(heading);
- const card = document.createElement('fieldset');
- card.setAttribute('aria-label','Player ' + i + ' observations');
- card.innerHTML = '<div class="skills"></div>';
- const skills = card.querySelector('.skills');
- addField(card, 'Name or initials', i + '-name', 'input');
- addField(card, 'Jersey number', i + '-jersey', 'input');
- card.append(skills);
+ summary.textContent = 'Skill ratings and player details';
+ const fields = document.createElement('fieldset');
+ const skills = document.createElement('div');
+ skills.className = 'skills';
+ const name = addField(fields, 'Name or initials', i + '-name', 'input');
+ addField(fields, 'Jersey number', i + '-jersey', 'input');
+ fields.append(skills);
  ['Right-hand dribble','Left-hand dribble','Stop balanced','Pass and catch','Get open','Close shot'].forEach(skill => addField(skills, skill, i + '-' + skill, 'select', ratings));
- addField(card, 'Quick observation', i + '-note', 'textarea');
- card.querySelector('[data-field="' + i + '-name"]').addEventListener('input', event => {
-  heading.textContent = event.target.value || 'Player ' + i;
+ name.addEventListener('input',() => showPlayerCardName(i,name.value));
+ disclosure.append(summary,fields);
+ card.append(disclosure);
+ document.querySelector('#players').append(card);
+ const jump = document.createElement('button');
+ jump.type = 'button';
+ jump.dataset.jumpPlayer = String(i);
+ jump.addEventListener('click',() => {
+  card.scrollIntoView({block:'start'});
+  note.focus({preventScroll:true});
  });
- disclosure.append(summary,card);
- document.querySelector('#players').append(disclosure);
+ playerJump.append(jump);
+ showPlayerCardName(i,name.value);
 }
 const review = document.querySelector('#reviewFields');
 ['What worked','Where several players struggled','One team priority','Drill to run next time'].forEach(title => addField(review, title, title, 'textarea'));
@@ -682,7 +731,7 @@ document.querySelector('#rosterImport').addEventListener('change', async event =
     save(key, value);
     const field = document.querySelector('[data-field="' + key + '"]');
     field.value = value;
-    if (key.endsWith('-name')) field.closest('.player-card').querySelector('summary span').textContent = value;
+    if (key.endsWith('-name')) showPlayerCardName(slot,value);
    }
    gameList.forEach(game => { if (!game.players[index].name) game.players[index].name = name; });
   });
@@ -869,7 +918,7 @@ function updateDraftTotal() {
 const focusDrills = [
  [/dribbl|ball control|pique/i,'Walking dribble and stop','Work in short lanes. Walk three controlled dribbles, then land on two feet. Switch hands each turn.','Keep it low. Eyes up.','Can she keep control while moving and stopping?'],
  [/catch|receiv|bounce pass|chest pass/i,'Partner passing and catching','Start with partners five feet apart. Show hands before receiving. Alternate chest and bounce passes.','Show your hands.','Are the passes easy to catch?'],
- [/spac|open|pass and move|passing|crowd/i,'2-on-1 getting open','In groups of three, two attackers try to complete a pass against one defender. Rotate after each turn.','Get open. · Desmárcate.','Does the receiver move into a clear passing lane?'],
+ [/spac|open|pass and move|passing|crowd/i,'2-on-1 getting open','In groups of three, two attackers try to complete a pass against one defender. Rotate after each turn.','Get open.','Does the receiver move into a clear passing lane?'],
  [/shoot|layup|rim|shot/i,'Close-range shooting','Start one step from the basket. Alternate sides and retrieve your own rebound.','Start close. Reach up.','Can she reach the rim while staying balanced?']
 ];
 function openPracticeEditor(plan) {
@@ -883,7 +932,7 @@ function openPracticeEditor(plan) {
  const match = focusDrills.find(([pattern]) => pattern.test(drill + ' ' + priority));
  const focused = match?.slice(1) || ['Team focus drill','Demonstrate the skill, run short turns, then let players repeat.','Use one short cue.','Look for the skill in the scrimmage.'];
  const focusStep = [drill || focused[0], drill && (!match || !match[0].test(drill)) ? 'Demonstrate your chosen drill, then run short turns and repeat.' : focused[1], focused[2], focused[3]];
- const blocks = plan ? plan.steps.map(([time,...details]) => {
+ const blocks = plan ? plan.steps.map(englishPracticeStep).map(([time,...details]) => {
   const [start,end] = time.split('–').map(Number);
   return [end-start,...details];
  }) : [
@@ -977,7 +1026,7 @@ function parsePracticeImport(file) {
   if (!activity.title?.trim()) throw new Error(label + ' needs a name.');
   const start = elapsed;
   elapsed += activity.minutes;
-  return [start + '–' + elapsed, activity.title.trim(), ...['setup','cue','watch'].map(key => activity[key]?.trim() || '')];
+  return englishPracticeStep([start + '–' + elapsed, activity.title.trim(), ...['setup','cue','watch'].map(key => activity[key]?.trim() || '')]);
  });
  if (elapsed !== 60) throw new Error('Activity lengths add up to ' + elapsed + ' minutes. The plan must total 60.');
  return {title:file.title.trim(),focus:file.focus?.trim() || '',steps};
@@ -995,7 +1044,7 @@ document.querySelector('#importPractice').addEventListener('change', async event
   catch { throw new Error('This file is not valid JSON.'); }
   const draft = parsePracticeImport(payload);
   const plan = practices.find(saved => saved.title === draft.title && saved.focus === draft.focus &&
-   JSON.stringify(saved.steps) === JSON.stringify(draft.steps)) || {id:crypto.randomUUID(),...draft};
+   JSON.stringify(saved.steps.map(englishPracticeStep)) === JSON.stringify(draft.steps)) || {id:crypto.randomUUID(),...draft};
   const isNew = !practices.includes(plan);
   if (isNew) {
    practices.push(plan);
@@ -1187,6 +1236,30 @@ function renderPracticeHistory(plan) {
  });
  const observations = historyBlock(selected,'Player observations');
  historyTable(observations,['Player',...historySkills,'Notes'],rows);
+ const drillNotes = steps.flatMap(([time,title],index) => {
+  const notes = Array.from({length:7},(_,playerIndex) => {
+   const slot = playerIndex + 1;
+   return [data[slot + '-name'] || 'Player ' + slot,data[practiceKey(plan,playerNoteKey(slot,String(index)))]]; 
+  }).filter(([,note]) => note?.trim());
+  return notes.length ? [[time,title,notes]] : [];
+ });
+ if (drillNotes.length) {
+  const section = historyBlock(selected,'Notes by exercise');
+  for (const [time,title,notes] of drillNotes) {
+   const heading = document.createElement('h4');
+   heading.textContent = time + ' min · ' + title;
+   section.append(heading);
+   const list = document.createElement('ul');
+   for (const [name,note] of notes) {
+    const row = document.createElement('li');
+    const player = document.createElement('strong');
+    player.textContent = name;
+    row.append(player,' · ' + note);
+    list.append(row);
+   }
+   section.append(list);
+  }
+ }
  const focus = historyBlock(selected,'Team skills to revisit');
  const gaps = historySkills.map((skill,index) => [skill,rows.filter(row => ['Needs reps','With cue'].includes(row[index+1])).length])
   .filter(([,count]) => count > 0).sort((a,b) => b[1]-a[1]);
@@ -1250,19 +1323,6 @@ document.querySelector('#restoreBackup').addEventListener('change', async event 
  } finally {
   event.target.value = '';
  }
-});
-const vocabSearch = document.querySelector('#vocabSearch');
-const normalizeVocabulary = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-vocabSearch.addEventListener('input', () => {
- const search = normalizeVocabulary(vocabSearch.value.trim());
- let found = false;
- document.querySelectorAll('.vocab-group').forEach(group => {
-  const rows = [...group.querySelectorAll('tbody tr')];
-  rows.forEach(row => { row.hidden = !normalizeVocabulary(row.textContent).includes(search); });
-  group.hidden = rows.every(row => row.hidden);
-  found ||= !group.hidden;
- });
- document.querySelector('#vocabEmpty').hidden = found;
 });
 const autoBackupStatus = document.querySelector('#autoBackupStatus');
 const autoBackupList = document.querySelector('#autoBackupList');
