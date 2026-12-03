@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<meta name="description" content="Optional 12-minute basketball practices for families.">
+<title>At-home basketball practice · Courtside</title>
+<link rel="icon" href="./courtside-180.png">
+<style>
+:root{color-scheme:light;--ink:#172537;--muted:#526174;--line:#dce3ec;--accent:#19375c;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:clamp(.85rem,4vw,2rem)}
+header,.brand,.actions{display:flex;align-items:center;gap:.65rem}
+header{justify-content:space-between;margin-bottom:1rem}.brand{color:var(--ink);text-decoration:none;font-weight:750}
+.brand img{border-radius:.55rem}
+section{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,4vw,1.55rem)}
+h1{font-size:clamp(1.75rem,6vw,2.65rem);line-height:1.12;letter-spacing:-.045em;margin:0 0 .5rem}
+p{margin:.45rem 0 .9rem}.muted{color:var(--muted)}
+label{font-weight:700;display:block}
+button,select,input{font:inherit;min-height:44px;border:1px solid #a6b4c3;border-radius:.55rem;background:white;color:var(--ink)}
+button{padding:.4rem .72rem;cursor:pointer;font-weight:650}
+select,input{padding:.45rem .65rem;width:100%;margin:.2rem 0 .65rem}
+select{max-width:22rem}
+.actions{flex-wrap:wrap}
+.primary{background:var(--accent);border-color:var(--accent);color:white}
+ol{list-style:none;margin:1.15rem 0 0;padding:0}
+li{display:grid;grid-template-columns:3.25rem 1fr;gap:.6rem;border-top:1px solid var(--line);padding:.7rem 0}
+li p{margin:.2rem 0 0;color:var(--muted)}
+.minutes{align-self:start;background:#e6eef9;color:var(--accent);border-radius:.35rem;padding:.17rem .2rem;text-align:center;font-weight:750;font-size:.875rem}
+#shareStatus:empty{display:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ae5617;outline-offset:2px}
+@media print{header,.actions,#shareStatus,#shareFallback,label,select{display:none!important}main{padding:0}section{border:0}li{break-inside:avoid}}
+</style>
+<main>
+<header><a class="brand" href="./"><img src="./courtside-180.png" width="32" height="32" alt="">Courtside</a><button type="button" id="language" lang="es">Español</button></header>
+<section>
+<h1 id="heading">At-home basketball practice</h1>
+<p class="muted" id="intro">Optional 12-minute activities. Pick one routine and go at your own pace.</p>
+<label for="routine" id="routineLabel">Choose a routine</label>
+<select id="routine">
+<option value="dribbling">Dribbling and stopping</option>
+<option value="passing">Passing and catching</option>
+<option value="footwork">Layup footwork</option>
+<option value="defense">Defensive footwork</option>
+</select>
+<p id="equipment" class="muted"></p>
+<div class="actions"><button class="primary" id="share">Share routine</button><button id="copy">Copy link</button></div>
+<p id="shareStatus" class="muted" role="status"></p>
+<label id="shareFallback" hidden><span id="linkLabel">Routine link</span><input id="routineLink" readonly></label>
+<ol id="steps"></ol>
+<p class="muted" id="wrapUp"></p>
+</section>
+</main>
+<script>
+'use strict';
+const copy = {
+ en:{
+  title:'At-home basketball practice',intro:'Optional 12-minute activities. Pick one routine and go at your own pace.',
+  choose:'Choose a routine',share:'Share routine',copy:'Copy link',link:'Routine link',copied:'Link copied. Paste it into an email or text.',
+  unavailable:'Select and copy the link below.',shareText:'Here’s an optional 12-minute basketball routine to try at home.',
+  wrap:'End by asking, “What felt easier by the last try?”',
+  routines:{
+   dribbling:{name:'Dribbling and stopping',equipment:'One ball and a clear, flat space. No hoop needed.',steps:[
+    [3,'Right hand, left hand','Dribble for 20 seconds with each hand. Rest and repeat. Keep the ball low and look up for a moment when you can.'],
+    [4,'Three dribbles and stop','Walk three dribbles, stop on both feet, and hold the ball. Try again with the other hand.'],
+    [3,'Change direction','Place two socks or cones a few steps apart. Walk and dribble around them, changing hands when you feel ready.'],
+    [2,'Finish with control','Pick the hand that feels harder and try three slow, balanced stops.']
+   ]},
+   passing:{name:'Passing and catching',equipment:'One ball and a partner. For an indoor option, use rolled socks. No hoop needed.',steps:[
+    [3,'Show your hands','Stand a few feet apart. Give your partner a target with your hands before each catch.'],
+    [4,'Chest pass and bounce pass','Take turns with five chest passes, then five bounce passes. Step toward your partner as you pass.'],
+    [3,'Pass and move','After each pass, step to a clear spot and get ready for the next catch.'],
+    [2,'Finish with ready hands','Try three catches in a row. If you’re practicing solo, gently toss and catch rolled socks, then move and reset.']
+   ]},
+   footwork:{name:'Layup footwork',equipment:'A clear space. The first three drills need no hoop or ball.',steps:[
+    [3,'Walk the right-side steps','Step right, then left. Push up from your left foot and lift your right knee. Walk it slowly.'],
+    [3,'Walk the left-side steps','Step left, then right. Push up from your right foot and lift your left knee.'],
+    [4,'Practice a soft landing','Alternate sides. Land balanced and pause before going again. In a tight space, walk the steps without jumping.'],
+    [2,'Try a finish','If you have a hoop, take a few slow, close layups. Without a hoop, repeat the steps and reach toward an imaginary target.']
+   ]},
+   defense:{name:'Defensive footwork',equipment:'A clear space and two markers. A partner is optional.',steps:[
+    [3,'Find your stance','Bend your knees slightly and hold your balance. Walk a few steps and settle into your stance again.'],
+    [4,'Slide and stop','Slide two steps each way while keeping your feet from crossing. Pause in balance between turns.'],
+    [3,'Mirror a partner','Follow a partner who moves slowly side to side. If you’re alone, alternate directions between your markers.'],
+    [2,'Finish in control','Do three short rounds. After the last slide, freeze without taking an extra step.']
+   ]}
+  }
+ },
+ es:{
+  title:'Práctica de baloncesto en casa',intro:'Actividades opcionales de 12 minutos. Escoge una rutina y hazla a tu ritmo.',
+  choose:'Escoge una rutina',share:'Compartir rutina',copy:'Copiar enlace',link:'Enlace de la rutina',copied:'Enlace copiado. Pégalo en un correo o mensaje.',
+  unavailable:'Selecciona y copia el enlace de abajo.',shareText:'Aquí tienes una rutina opcional de baloncesto de 12 minutos para practicar en casa.',
+  wrap:'Al terminar, pregunta: “¿Qué se te hizo más fácil en el último intento?”',
+  routines:{
+   dribbling:{name:'Drible y parada',equipment:'Un balón y un espacio plano y despejado. No hace falta un aro.',steps:[
+    [3,'Mano derecha y mano izquierda','Bota el balón 20 segundos con cada mano. Descansa y repite. Bota bajito y levanta la mirada un momento cuando puedas.'],
+    [4,'Tres dribles y una parada','Camina dando tres dribles, para con ambos pies y sujeta el balón. Repite con la otra mano.'],
+    [3,'Cambia de dirección','Pon dos medias enrolladas o conos a unos pasos de distancia. Camina y dribla alrededor. Cambia de mano cuando te sientas lista.'],
+    [2,'Termina con control','Usa la mano que te cuesta más y practica tres paradas lentas y equilibradas.']
+   ]},
+   passing:{name:'Pasar y recibir',equipment:'Un balón y una persona que te acompañe. Adentro puedes usar medias enrolladas. No hace falta un aro.',steps:[
+    [3,'Muestra las manos','Colóquense a unos pasos de distancia. Antes de recibir, muestra las manos para que tu pareja tenga un blanco.'],
+    [4,'Pase de pecho y pase picado','Túrnense para hacer cinco pases de pecho y cinco picados. Da un paso hacia tu pareja al pasar.'],
+    [3,'Pasa y muévete','Después de pasar, muévete a un espacio libre y prepárate para recibir otra vez.'],
+    [2,'Termina con las manos listas','Intenta recibir tres pases seguidos. Si practicas sola, lanza y atrapa unas medias enrolladas suavemente, luego cambia de lugar.']
+   ]},
+   footwork:{name:'Pasos para la bandeja',equipment:'Un espacio despejado. Los primeros tres ejercicios se pueden hacer sin balón ni aro.',steps:[
+    [3,'Camina los pasos del lado derecho','Da un paso con la derecha y luego con la izquierda. Impúlsate con el pie izquierdo y sube la rodilla derecha. Hazlo despacio.'],
+    [3,'Camina los pasos del lado izquierdo','Da un paso con la izquierda y luego con la derecha. Impúlsate con el pie derecho y sube la rodilla izquierda.'],
+    [4,'Practica una caída suave','Alterna los lados. Cae con equilibrio y haz una pausa. Si tienes poco espacio, camina los pasos sin saltar.'],
+    [2,'Prueba el tiro','Si tienes un aro, intenta unas bandejas lentas desde cerca. Si no, repite los pasos y estira el brazo hacia un blanco imaginario.']
+   ]},
+   defense:{name:'Pasos de defensa',equipment:'Un espacio despejado y dos marcas. Puedes practicar sola o con otra persona.',steps:[
+    [3,'Busca tu posición','Dobla un poco las rodillas y mantén el equilibrio. Camina unos pasos y vuelve a tu posición defensiva.'],
+    [4,'Desliza y para','Desliza dos pasos hacia cada lado sin cruzar los pies. Haz una pausa con equilibrio entre turnos.'],
+    [3,'Imita a tu pareja','Sigue a tu pareja mientras se mueve de lado a lado despacio. Si estás sola, alterna direcciones entre las marcas.'],
+    [2,'Termina con control','Haz tres rondas cortas. Después del último desplazamiento, quédate quieta sin dar un paso adicional.']
+   ]}
+  }
+ }
+};
+const params = new URLSearchParams(location.search);
+const menu = document.querySelector('#routine');
+if ([...menu.options].some(option => option.value === params.get('routine'))) menu.value = params.get('routine');
+let language = params.get('lang') === 'es' ? 'es' : 'en';
+const messages = document.querySelector('#shareStatus');
+const fallback = document.querySelector('#shareFallback');
+function routineUrl() {
+ const url = new URL(location.pathname,location.origin);
+ url.searchParams.set('routine',menu.value);
+ if (language === 'es') url.searchParams.set('lang','es');
+ return url.href;
+}
+function render() {
+ const words = copy[language];
+ const routine = words.routines[menu.value];
+ document.documentElement.lang = language;
+ document.title = words.title + ' · Courtside';
+ for (const [id,key] of [['heading','title'],['intro','intro'],['routineLabel','choose'],['share','share'],['copy','copy'],['linkLabel','link'],['wrapUp','wrap']]) {
+  document.getElementById(id).textContent = words[key];
+ }
+ const toggle = document.getElementById('language');
+ toggle.lang = language === 'en' ? 'es' : 'en';
+ toggle.textContent = language === 'en' ? 'Español' : 'English';
+ for (const option of menu.options) option.textContent = words.routines[option.value].name;
+ document.getElementById('equipment').textContent = routine.equipment;
+ const steps = document.getElementById('steps');
+ steps.replaceChildren(...routine.steps.map(([minutes,title,instructions]) => {
+  const step = document.createElement('li');
+  const duration = document.createElement('span');
+  const detail = document.createElement('div');
+  const heading = document.createElement('strong');
+  const description = document.createElement('p');
+  duration.className = 'minutes';
+  duration.textContent = minutes + ' min';
+  heading.textContent = title;
+  description.textContent = instructions;
+  detail.append(heading,description);
+  step.append(duration,detail);
+  return step;
+ }));
+ messages.textContent = '';
+ fallback.hidden = true;
+}
+async function copyLink() {
+ try {
+  await navigator.clipboard.writeText(routineUrl());
+  messages.textContent = copy[language].copied;
+ } catch {
+  const field = document.getElementById('routineLink');
+  fallback.hidden = false;
+  field.value = routineUrl();
+  field.focus();
+  field.select();
+  messages.textContent = copy[language].unavailable;
+ }
+}
+document.getElementById('copy').addEventListener('click',copyLink);
+document.getElementById('share').addEventListener('click',async () => {
+ const words = copy[language];
+ if (navigator.share) {
+  try {
+   await navigator.share({title:words.routines[menu.value].name,text:words.shareText,url:routineUrl()});
+   return;
+  } catch (error) {
+   if (error.name === 'AbortError') return;
+  }
+ }
+ await copyLink();
+});
+function showSelection() {
+ history.replaceState(null,'',routineUrl());
+ render();
+}
+menu.addEventListener('change',showSelection);
+document.getElementById('language').addEventListener('click',() => {
+ language = language === 'en' ? 'es' : 'en';
+ showSelection();
+});
+render();
+</script>

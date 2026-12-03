@@ -69,6 +69,11 @@ input[type=text],textarea,select{border-color:#a6b4c3}
  .app-top,.sub-nav{display:none!important}
  body.print-game .game-mode[hidden]:not(.no-print){display:block!important}
 }
+@media screen{
+#practiceNavTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-practice-link{display:grid;place-items:center;color:var(--ink);min-height:44px;padding:.35rem .15rem;font-size:.875rem;font-weight:650;text-decoration:none;border-radius:.45rem;white-space:nowrap}
+.home-practice-link:hover,.home-practice-link:focus-visible{background:#e6eef9;color:var(--accent)}
+}
 </style>
 <main>
 <div class="app-top">
@@ -88,6 +93,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
  <button type="button" data-view="timeline" aria-pressed="true">Plan</button>
  <button type="button" data-view="tracker" aria-pressed="false">Players</button>
  <button type="button" data-view="review" aria-pressed="false">Next practice</button>
+ <a class="home-practice-link" href="./at-home.html">At home</a>
 </nav>
 <section class="panel" id="timeline"><h2 id="planHeading">60-minute practice plan</h2>
 <div class="game-actions no-print practice-primary-actions">
