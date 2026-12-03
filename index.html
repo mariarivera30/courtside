@@ -19,19 +19,76 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 .gamebar{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap;margin-bottom:1rem}.gamebar label{flex:1 1 14rem}.gamebar select{margin-bottom:0}.gamefields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.5rem}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.35rem;border:1px solid var(--line);text-align:center}th{background:#eaf3ee;font-size:.875rem}th:first-child{text-align:left}td input[type=text]{margin:0;min-width:6rem}td input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--accent)}.segment{min-width:44px;padding:.3rem}.segment[aria-pressed=true]{background:#236052}.game-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}.count-warning{color:#963a19;font-weight:700}
 @media print{body.print-game header,body.print-game #timeline,body.print-game #tracker,body.print-game #review,.gamebar,.game-actions,.no-print{display:none!important}body:not(.print-game) #games{display:none!important}.tablewrap{overflow:visible}td,th{padding:.18rem;border-color:#606060}input[type=text]{border:0!important;padding:0!important;min-width:0!important}.segment{min-width:0;min-height:0;padding:0;border:0;color:black!important;background:white!important}tr.absent{display:none}.gamefields{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}.scoreboard div{background:#183e36;color:white;padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}.scoreboard strong{display:block;font-size:2rem}.point-controls{display:flex;gap:.4rem;flex-wrap:wrap}.point-controls button{min-width:49px}.score-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.65rem}.score-log{font-size:.875rem;color:var(--muted)}.score-area{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}.point-total{font-weight:700}@media print{.scoreboard div{color:black;background:white;border:1px solid #777}.score-area{break-inside:avoid}.point-controls,.score-controls{display:none!important}}.timer-panel{background:#edf5f0;border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.timer-panel strong{font:700 clamp(2rem,6vw,3rem)/1.1 system-ui;font-variant-numeric:tabular-nums}.timer-settings{display:flex;gap:.65rem;align-items:end;flex-wrap:wrap}.timer-settings input{width:7rem}.timer-panel.expired{background:#fff0df;border-color:#b76422}.timer-panel p{margin:.4rem 0}.timer-actions{margin-bottom:.3rem}.practice-block{margin:.75rem 0}.practice-block .block-fields{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.65rem}.practice-block .block-fields input{margin-bottom:.4rem}.practice-block textarea{min-height:4.5rem}.touches{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.4rem}.touches label{display:flex;align-items:center;gap:.4rem;min-height:38px;border:1px solid var(--line);padding:.35rem .55rem;border-radius:.4rem}.touches input,#participation input{accent-color:var(--accent)}@media print{#participation{break-inside:avoid}}.watch-panel{border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.watch-panel h3,.timer-panel h3{margin:.15rem 0 .5rem}.watch-list{margin:.65rem 0;padding:0;list-style:none}.watch-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .7rem;padding:.45rem .2rem;border-top:1px solid var(--line);overflow-wrap:anywhere}.watch-list small{display:block;color:var(--muted)}.watch-status{font-size:.875rem;font-weight:700;align-self:center;text-align:right}.watch-status.warn{color:#8b390b}.watch-status.over{color:#9b201d}.season-schedule{border:1px solid var(--line);padding:.75rem;border-radius:.7rem;margin-bottom:1rem}.season-schedule summary{font-weight:700}.season-schedule ul{list-style:none;padding:0;margin:.45rem 0 0}.season-schedule li{border-top:1px solid var(--line);padding:.25rem 0}.season-schedule button{width:100%;text-align:left;border:0}.season-schedule button small{display:block;color:var(--muted)}.season-schedule button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
-.players{gap:.3rem;grid-template-columns:1fr}.player-card{background:#f7faf8;border:1px solid var(--line);border-radius:.6rem;min-width:0}.player-card summary{padding:.45rem .65rem;min-height:38px;font-weight:700}.player-card summary span{min-width:0;color:inherit;overflow-wrap:anywhere}.player-card fieldset{border:0;padding:.3rem .65rem .65rem}.scorer-picks{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}.scorer-picks button{font-size:.875rem;min-height:38px;padding:.35rem .6rem}@media print{.players{grid-template-columns:repeat(2,1fr)}.player-card{break-inside:avoid}}.backup-panel{margin-top:1rem}.backup-panel summary{font-weight:700}.history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}.history-section{margin-top:1.4rem}.history-section h3{margin:0 0 .5rem}.history-section td{text-align:left;vertical-align:top;overflow-wrap:anywhere}.history-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.75rem 0}.history-metrics div{background:#edf5f0;padding:.5rem .65rem;border-radius:.5rem}.history-metrics strong{display:block;font-size:1.2rem}.history-section ul{padding-left:1.2rem}.history-section li{margin:.35rem 0}.practice-import{border:1px solid var(--line);border-radius:.65rem;padding:.65rem .8rem;margin:.8rem 0}.practice-import summary{font-weight:700}.vocab-group{margin-top:1rem}.vocab-group h3{margin:.4rem 0}.vocab-table th,.vocab-table td{text-align:left;vertical-align:top}.vocab-table td:nth-child(2){font-weight:650}.vocab-table td{padding:.5rem .55rem}@media(max-width:520px){.vocab-table td,.vocab-table th{padding:.4rem .3rem;font-size:.875rem}}.backup-list{list-style:none;padding:0}.backup-list li{display:flex;gap:.35rem .65rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:.4rem 0}.backup-list time{flex:1 1 11rem}.backup-list button{min-height:38px;padding:.35rem .6rem}.practice-primary-actions #quickCreatePractice{color:white;background:var(--accent);border-color:var(--accent)}#practiceImportError:empty{display:none}</style>
+.players{gap:.3rem;grid-template-columns:1fr}.player-card{background:#f7faf8;border:1px solid var(--line);border-radius:.6rem;min-width:0}.player-card summary{padding:.45rem .65rem;min-height:38px;font-weight:700}.player-card summary span{min-width:0;color:inherit;overflow-wrap:anywhere}.player-card fieldset{border:0;padding:.3rem .65rem .65rem}.scorer-picks{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}.scorer-picks button{font-size:.875rem;min-height:38px;padding:.35rem .6rem}@media print{.players{grid-template-columns:repeat(2,1fr)}.player-card{break-inside:avoid}}.backup-panel{margin-top:1rem}.backup-panel summary{font-weight:700}.history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}.history-section{margin-top:1.4rem}.history-section h3{margin:0 0 .5rem}.history-section td{text-align:left;vertical-align:top;overflow-wrap:anywhere}.history-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.75rem 0}.history-metrics div{background:#edf5f0;padding:.5rem .65rem;border-radius:.5rem}.history-metrics strong{display:block;font-size:1.2rem}.history-section ul{padding-left:1.2rem}.history-section li{margin:.35rem 0}.practice-import{border:1px solid var(--line);border-radius:.65rem;padding:.65rem .8rem;margin:.8rem 0}.practice-import summary{font-weight:700}.vocab-group{margin-top:1rem}.vocab-group h3{margin:.4rem 0}.vocab-table th,.vocab-table td{text-align:left;vertical-align:top}.vocab-table td:nth-child(2){font-weight:650}.vocab-table td{padding:.5rem .55rem}@media(max-width:520px){.vocab-table td,.vocab-table th{padding:.4rem .3rem;font-size:.875rem}}.backup-list{list-style:none;padding:0}.backup-list li{display:flex;gap:.35rem .65rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:.4rem 0}.backup-list time{flex:1 1 11rem}.backup-list button{min-height:38px;padding:.35rem .6rem}.practice-primary-actions #quickCreatePractice{color:white;background:var(--accent);border-color:var(--accent)}#practiceImportError:empty{display:none}
+/* App shell and compact navigation */
+:root{--ink:#172537;--muted:#526174;--line:#dce3ec;--paper:#fff;--bg:#f3f6fa;--accent:#19375c}
+main{max-width:900px;padding:0 clamp(.75rem,3vw,1.5rem) 2rem}
+.app-top{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:.65rem;padding-bottom:.35rem}
+.app-brand{display:flex;align-items:center;gap:.65rem;background:transparent;color:var(--ink);border-radius:0;padding:.2rem 0 .65rem}
+.app-brand img{border-radius:.6rem;flex:none}
+.app-brand h1{font-size:clamp(1.5rem,5vw,2rem);margin:0;letter-spacing:-.045em}
+#saveState{margin-left:auto;font-size:.75rem;max-width:14ch;text-align:right;line-height:1.2}
+.main-nav,.sub-nav{display:grid;gap:.25rem;margin:0}
+.main-nav{grid-template-columns:repeat(4,minmax(0,1fr));background:#e6edf5;padding:.25rem;border-radius:.85rem}
+.main-nav button,.sub-nav button{border:0;background:transparent;padding:.4rem .15rem;font-weight:650;white-space:nowrap}
+.main-nav button{font-size:clamp(.78rem,3.5vw,1rem)}
+.main-nav button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #132d5220}
+.sub-nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:.2rem 0;margin:.3rem 0 .5rem;border-bottom:1px solid var(--line)}
+.sub-nav button{font-size:.875rem;border-radius:.45rem}
+.sub-nav button[aria-pressed=true]{background:#e6eef9;color:var(--accent)}
+.game-nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:.65rem 0 .85rem}
+.panel{border-radius:.85rem;padding:clamp(.8rem,3vw,1.35rem)}
+.game-mode h3{margin:.2rem 0 .65rem}
+.timer-panel{margin:.4rem 0 .75rem;background:#edf3fa}
+.watch-panel{margin:.65rem 0 0}
+.scoreboard div{background:#19375c}
+.point-controls button{min-width:58px;min-height:48px;font-weight:750}
+.practice-primary-actions{margin:.65rem 0}
+.practice-primary-actions button,#generate,#timerStart{font-weight:650}
+#generate,#timerStart{background:var(--accent);color:#fff}
+#generate:disabled{opacity:.5}
+#participation summary{font-weight:700;padding:.6rem 0}
+#participation .touches{padding-bottom:.6rem}
+.drill{padding:.52rem 0}
+.drill summary{font-size:.95rem}
+.drill summary span{font-variant-numeric:tabular-nums;min-width:3.8rem}
+#progress{margin:.6rem 0;color:var(--accent);font-weight:650}
+input[type=text],textarea,select{border-color:#a6b4c3}
+.player-card{background:#f6f8fb}
+.season-schedule,.backup-panel{background:var(--paper)}
+.gamebar{margin-bottom:0}
+.gamebar label{flex:1 1 10rem;min-width:0}
+.gamebar select{min-width:0}
+@media screen and (max-width:420px){
+ .gamebar button{padding-inline:.65rem;font-size:.875rem}
+ .game-actions{gap:.4rem}
+ .game-actions button{font-size:.875rem}
+ .app-top{padding-top:.5rem}
+}
+@media print{
+ .app-top,.sub-nav{display:none!important}
+ body.print-game .game-mode[hidden]:not(.no-print){display:block!important}
+}
+</style>
 <main>
-<header><div class="meta">FIRST PRACTICE · 60 MINUTES · 7 PLAYERS</div>
-<h1>Courtside</h1><p>Run the drills, track what you see, and pick a focus for next time.</p></header>
-<nav aria-label="Coaching views">
-<button type="button" data-view="timeline" aria-pressed="true">Practice plan</button>
-<button type="button" data-view="tracker" aria-pressed="false">Player tracker</button>
-<button type="button" data-view="review" aria-pressed="false">Next practice</button>
-<button type="button" data-view="games" aria-pressed="false">Game rotations</button>
-<button type="button" data-view="history" aria-pressed="false">History</button>
-<button type="button" data-view="vocabulary" aria-pressed="false">Vocabulary</button>
+<div class="app-top">
+<header class="app-brand">
+ <img src="./courtside-180.png" alt="" width="34" height="34">
+ <h1>Courtside</h1>
+ <span id="saveState" class="small" role="status"></span>
+</header>
+<nav class="main-nav" aria-label="Main navigation">
+ <button type="button" id="practiceNav" aria-pressed="true">Practice</button>
+ <button type="button" data-view="games" aria-pressed="false">Game day</button>
+ <button type="button" data-view="history" aria-pressed="false">History</button>
+ <button type="button" data-view="vocabulary" aria-pressed="false">Vocabulary</button>
 </nav>
-<div class="toolbar"><span id="saveState" class="small" role="status"></span><button type="button" id="print">Print coaching sheet</button></div>
+</div>
+<nav class="sub-nav" id="practiceNavTabs" aria-label="Practice navigation">
+ <button type="button" data-view="timeline" aria-pressed="true">Plan</button>
+ <button type="button" data-view="tracker" aria-pressed="false">Players</button>
+ <button type="button" data-view="review" aria-pressed="false">Next practice</button>
+</nav>
 <section class="panel" id="timeline"><h2 id="planHeading">60-minute practice plan</h2>
 <div class="game-actions no-print practice-primary-actions">
 <button type="button" id="quickCreatePractice">New practice</button>
@@ -39,12 +96,12 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 <input type="file" id="importPractice" accept=".json,application/json" hidden>
 </div>
 <p class="small no-print" id="practiceImportError" role="status"></p>
-<label class="no-print">Saved practices <select id="practiceSelect"></select></label><p class="small" id="practiceImportNotice" role="status" hidden></p><p class="small" id="practiceFocus" hidden></p><p class="small" id="progress"></p><div id="drills"></div><div class="game-actions no-print"><button type="button" id="practiceComplete">Mark practice complete</button></div>
-<div class="score-area" id="participation"><h3>Equal participation in 3-on-3</h3>
+<label class="no-print">Saved practices <select id="practiceSelect"></select></label><p class="small" id="practiceImportNotice" role="status" hidden></p><p class="small" id="practiceFocus" hidden></p><p class="small" id="progress"></p><div id="drills"></div><div class="game-actions no-print"><button type="button" id="practiceComplete">Mark practice complete</button><button type="button" id="print">Print coaching sheet</button></div>
+<details class="score-area" id="participation"><summary>3-on-3 rotation and touches</summary>
 <p>With seven players, run seven 2-minute rounds. Each player sits once, plays 12 minutes, and starts one round with the ball.</p>
 <div class="tablewrap"><table aria-label="Practice participation rotation"><thead><tr><th scope="col">Round</th><th scope="col">Rests</th><th scope="col">Starts with the ball</th><th scope="col">Done</th></tr></thead><tbody id="participationRounds"></tbody></table></div>
 <p class="small">Mark each player when she gets a touch during play. If someone hasn’t touched the ball yet, start the next possession with her.</p>
-<div id="participationTouches" class="touches"></div></div></section>
+<div id="participationTouches" class="touches"></div></details></section>
 <section class="panel" id="tracker" hidden><h2>Player observations</h2><p class="small">7 players · Tap a name to open her notes and jersey number.</p>
 <p class="small">Leave skills you haven’t seen blank. Use “With cue” when a reminder helped and “Independent” when she did it on her own.</p><details class="no-print"><summary>Import roster CSV</summary><label for="rosterImport">Roster CSV</label><input id="rosterImport" type="file" accept=".csv,text/csv"><p class="small" id="importStatus" role="status">Enter the roster below or restore your Courtside backup. Jersey numbers are optional.</p></details><div id="players" class="players"></div></section>
 <section class="panel" id="review" hidden><h2>Plan the next practice</h2>
@@ -66,10 +123,21 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 </div></section>
 
 <section class="panel" id="games" hidden>
-<h2>Equal Playing Time Chart</h2>
+<h2>Game day</h2>
 <details id="schedule" class="no-print season-schedule"><summary>Season schedule</summary><ul id="scheduleList"></ul></details>
 <div class="gamebar"><label>Saved games <select id="gameSelect"></select></label><button type="button" id="newGame">New game</button></div>
+<nav class="sub-nav game-nav" aria-label="Game day navigation">
+<button type="button" data-game-mode="clock" aria-pressed="true">Clock</button>
+<button type="button" data-game-mode="score" aria-pressed="false">Score</button>
+<button type="button" data-game-mode="lineup" aria-pressed="false">Lineup</button>
+<button type="button" data-game-mode="details" aria-pressed="false">Details</button>
+</nav>
+<div class="game-mode" id="game-details" hidden>
+<h3>Game details</h3>
 <div id="gameFields" class="gamefields"></div>
+<div class="game-actions"><button type="button" id="gameComplete">Mark game complete</button><button type="button" id="gamePrint">Print game chart</button></div>
+</div>
+<div class="game-mode no-print" id="game-clock">
 <div class="timer-panel no-print" id="gameTimer"><h3>Rotation timer</h3>
 <div class="timer-settings"><label>Segment length <input id="timerLength" type="text" inputmode="decimal" placeholder="Minutes"></label><div><span id="timerSegment" class="small"></span><br><strong id="timerTime">—</strong></div></div>
 <div class="game-actions timer-actions"><button type="button" id="timerStart">Start</button><button type="button" id="timerReset">Reset</button><button type="button" id="timerNext">Next segment</button><button type="button" id="timerNotify" hidden>Enable browser alerts</button></div>
@@ -78,11 +146,15 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 <p class="small" id="watchContext"></p>
 <ul id="watchList" class="watch-list"></ul>
 <p class="small">Keep completed segments accurate in the chart. The watch list uses those marks to count who actually played.</p></div>
-<p class="small no-print">Mark who's available, generate a rotation, then tap any segment to adjust it. Filled cells mean the player is on the court.</p>
-<div class="game-actions"><button type="button" id="generate">Generate rotation</button><button type="button" id="clearRotation">Clear rotation</button><button type="button" id="undoRotation" hidden>Undo clear</button><button type="button" id="gamePrint">Print game chart</button><button type="button" id="gameComplete">Mark game complete</button></div>
+</div>
+<div class="game-mode" id="game-lineup" hidden>
+<h3>Equal playing time</h3>
+<p class="small no-print">Mark who’s available, then generate or adjust the rotation.</p>
+<div class="game-actions"><button type="button" id="generate">Generate rotation</button><button type="button" id="clearRotation">Clear rotation</button><button type="button" id="undoRotation" hidden>Undo clear</button></div>
 <p id="rotationTarget" class="small"></p><p id="rotationCheck" class="small" aria-live="polite"></p>
 <div class="tablewrap"><table id="rotationTable"></table></div>
-<div class="score-area"><h3>Live scoring</h3>
+</div>
+<div class="game-mode" id="game-score" hidden><h3>Live scoring</h3>
 <div class="scoreboard" id="scoreboard" aria-live="polite"></div>
 <div class="score-controls no-print"><label>Period <select id="period"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option>OT</option></select></label>
 </div><div class="no-print"><strong id="scorerLabel">Scorer</strong><div id="scorer" class="scorer-picks" role="group" aria-labelledby="scorerLabel"></div></div>
@@ -109,7 +181,7 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 <div class="vocab-group"><h3>Frases para la cancha</h3><div class="tablewrap"><table class="vocab-table"><thead><tr><th scope="col">Español</th><th scope="col">What to say in English</th></tr></thead><tbody><tr><td>Cuando aplauda, paren y mírenme.</td><td>“When I clap, freeze and look at me.”</td></tr><tr><td>Hagan parejas.</td><td>“Find a partner.”</td></tr><tr><td>Formen dos filas.</td><td>“Make two lines.”</td></tr><tr><td>Cambien de lado.</td><td>“Switch sides.”</td></tr><tr><td>Cambien de mano.</td><td>“Switch hands.”</td></tr><tr><td>Hagan una ronda más.</td><td>“One more round.”</td></tr><tr><td>Miren al frente.</td><td>“Eyes up.”</td></tr><tr><td>Pide el balón.</td><td>“Call for the ball.”</td></tr><tr><td>Muestra las manos.</td><td>“Show your hands.”</td></tr><tr><td>Pasa y muévete.</td><td>“Pass and move.”</td></tr><tr><td>Sepárense.</td><td>“Spread out.”</td></tr><tr><td>Baja el centro de gravedad y mueve los pies.</td><td>“Stay low and move your feet.”</td></tr><tr><td>Levanten las manos.</td><td>“Hands up.”</td></tr><tr><td>Regresen rápido a defender.</td><td>“Hustle back on defense.”</td></tr><tr><td>Tú entras. Tú descansas esta ronda.</td><td>“You’re in. You’re sitting this round.”</td></tr><tr><td>Tomen agua y regresen al centro.</td><td>“Grab some water and meet me at center court.”</td></tr><tr><td>Sigan jugando.</td><td>“Keep playing.”</td></tr><tr><td>Buena decisión al pasarle a tu compañera.</td><td>“Good read. Nice pass to your teammate.”</td></tr><tr><td>Me gustó cómo te moviste para recibir.</td><td>“Nice job moving into open space.”</td></tr><tr><td>Nos reunimos al centro.</td><td>“Bring it in.”</td></tr></tbody></table></div></div>
 </section>
 <details class="panel backup-panel no-print">
-<summary>Back up or restore Courtside data</summary>
+<summary>Backups &amp; restore</summary>
 <h3>Automatic backups</h3>
 <p class="small">While Courtside is open and visible, it saves changed data about every 10 minutes and keeps the six latest snapshots on this device.</p>
 <p class="small" id="autoBackupStatus" role="status"></p>
@@ -165,7 +237,7 @@ function renderPractice() {
  list.replaceChildren();
  const updateProgress = () => {
   const count = list.querySelectorAll('input:checked').length;
-  document.querySelector('#progress').textContent = count + ' of ' + steps.length + ' blocks complete. Open a drill for instructions.';
+  document.querySelector('#progress').textContent = count + ' of ' + steps.length + ' activities complete';
  };
  steps.forEach(([time,title,how,cue,watch], index) => {
   const row = document.createElement('div');
@@ -239,11 +311,29 @@ for (let i = 1; i <= 7; i++) {
 const review = document.querySelector('#reviewFields');
 ['What worked','Where several players struggled','One team priority','Drill to run next time'].forEach(title => addField(review, title, title, 'textarea'));
 const nav = document.querySelectorAll('[data-view]');
+const practiceNav = document.querySelector('#practiceNav');
+const practiceTabs = document.querySelector('#practiceNavTabs');
+let lastPracticeView = 'timeline';
 nav.forEach(button => button.addEventListener('click', () => {
+ const inPractice = practiceTabs.contains(button);
+ if (inPractice) lastPracticeView = button.dataset.view;
+ practiceNav.setAttribute('aria-pressed',String(inPractice));
+ practiceTabs.hidden = !inPractice;
  nav.forEach(tab => {
   const selected = tab === button;
-  tab.setAttribute('aria-pressed', String(selected));
+  tab.setAttribute('aria-pressed',String(selected));
   document.getElementById(tab.dataset.view).hidden = !selected;
+ });
+}));
+practiceNav.addEventListener('click', () => {
+ if (practiceTabs.hidden) practiceTabs.querySelector('[data-view="' + lastPracticeView + '"]').click();
+});
+const gameNav = document.querySelectorAll('[data-game-mode]');
+gameNav.forEach(button => button.addEventListener('click', () => {
+ gameNav.forEach(tab => {
+  const selected = tab === button;
+  tab.setAttribute('aria-pressed',String(selected));
+  document.getElementById('game-' + tab.dataset.gameMode).hidden = !selected;
  });
 }));
 let closedForPrint = [];
