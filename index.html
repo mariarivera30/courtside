@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courtside Practice</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./courtside-180.png">
+<meta name="theme-color" content="#112f2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light;--ink:#18282d;--muted:#465e62;--line:#d4dfdc;--paper:#fff;--bg:#eef3f0;--accent:#184d43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:1rem}
+header{background:#112f2a;color:white;border-radius:1.15rem;padding:clamp(1.25rem,5vw,3rem);position:relative;overflow:hidden}
+header p,.meta{color:#cde6da}header p{margin:.5rem 0 0}h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1;margin:.4rem 0;letter-spacing:-.055em}.meta{font-size:.875rem;font-weight:700}
+nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:.65rem;background:white;color:var(--ink);padding:.6rem .85rem;min-height:44px}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b76422;outline-offset:2px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3vw,1.5rem)}h2{margin:0 0 .5rem;font-size:1.4rem}p{margin:.4rem 0 1rem}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.small{color:var(--muted);font-size:.875rem}.drill{border-top:1px solid var(--line);padding:.7rem 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.65rem}.drill input{width:1.3rem;height:1.3rem;margin:.15rem 0;accent-color:var(--accent)}summary{cursor:pointer;min-height:1.6rem}summary span{color:var(--accent);font-weight:700;display:inline-block;min-width:4.15rem}.drill p{margin:.4rem 0}.players{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}fieldset{min-width:0;border:1px solid var(--line);border-radius:.7rem;margin:0;padding:.8rem}legend{font-weight:700;padding:0 .25rem}label{display:block;font-weight:600;font-size:.875rem}input[type=text],textarea,select{display:block;width:100%;border:1px solid #9cafaa;background:white;color:var(--ink);border-radius:.45rem;padding:.5rem;margin:.15rem 0 .5rem}textarea{resize:vertical}.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .5rem}select{font-size:.875rem}.hint{padding:.75rem;background:#edf5f0;border-radius:.5rem}.hint ul{margin:.4rem 0;padding-left:1.25rem}.print{display:none}[hidden]{display:none!important}
+@media print{body{background:white;font-size:10pt}main{max-width:none;padding:0}header{background:white;color:black;padding:0}header p,.meta{color:black}nav,.toolbar button,#saveState{display:none}section[hidden]{display:block!important}.panel{padding:.6rem;margin-top:.6rem}fieldset,.drill{break-inside:avoid}.players{grid-template-columns:repeat(2,1fr)}.print{display:block}}
+
+.gamebar{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap;margin-bottom:1rem}.gamebar label{flex:1 1 14rem}.gamebar select{margin-bottom:0}.gamefields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.5rem}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.35rem;border:1px solid var(--line);text-align:center}th{background:#eaf3ee;font-size:.875rem}th:first-child{text-align:left}td input[type=text]{margin:0;min-width:6rem}td input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--accent)}.segment{min-width:44px;padding:.3rem}.segment[aria-pressed=true]{background:#236052}.game-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}.count-warning{color:#963a19;font-weight:700}
+@media print{body.print-game header,body.print-game #timeline,body.print-game #tracker,body.print-game #review,.gamebar,.game-actions,.no-print{display:none!important}body:not(.print-game) #games{display:none!important}.tablewrap{overflow:visible}td,th{padding:.18rem;border-color:#606060}input[type=text]{border:0!important;padding:0!important;min-width:0!important}.segment{min-width:0;min-height:0;padding:0;border:0;color:black!important;background:white!important}tr.absent{display:none}.gamefields{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}.scoreboard div{background:#183e36;color:white;padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}.scoreboard strong{display:block;font-size:2rem}.point-controls{display:flex;gap:.4rem;flex-wrap:wrap}.point-controls button{min-width:49px}.score-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.65rem}.score-log{font-size:.875rem;color:var(--muted)}.score-area{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}.point-total{font-weight:700}@media print{.scoreboard div{color:black;background:white;border:1px solid #777}.score-area{break-inside:avoid}.point-controls,.score-controls{display:none!important}}.timer-panel{background:#edf5f0;border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.timer-panel strong{font:700 clamp(2rem,6vw,3rem)/1.1 system-ui;font-variant-numeric:tabular-nums}.timer-settings{display:flex;gap:.65rem;align-items:end;flex-wrap:wrap}.timer-settings input{width:7rem}.timer-panel.expired{background:#fff0df;border-color:#b76422}.timer-panel p{margin:.4rem 0}.timer-actions{margin-bottom:.3rem}.practice-block{margin:.75rem 0}.practice-block .block-fields{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.65rem}.practice-block .block-fields input{margin-bottom:.4rem}.practice-block textarea{min-height:4.5rem}.touches{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.4rem}.touches label{display:flex;align-items:center;gap:.4rem;min-height:38px;border:1px solid var(--line);padding:.35rem .55rem;border-radius:.4rem}.touches input,#participation input{accent-color:var(--accent)}@media print{#participation{break-inside:avoid}}.watch-panel{border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.watch-panel h3,.timer-panel h3{margin:.15rem 0 .5rem}.watch-list{margin:.65rem 0;padding:0;list-style:none}.watch-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .7rem;padding:.45rem .2rem;border-top:1px solid var(--line);overflow-wrap:anywhere}.watch-list small{display:block;color:var(--muted)}.watch-status{font-size:.875rem;font-weight:700;align-self:center;text-align:right}.watch-status.warn{color:#8b390b}.watch-status.over{color:#9b201d}.season-schedule{border:1px solid var(--line);padding:.75rem;border-radius:.7rem;margin-bottom:1rem}.season-schedule summary{font-weight:700}.season-schedule ul{list-style:none;padding:0;margin:.45rem 0 0}.season-schedule li{border-top:1px solid var(--line);padding:.25rem 0}.season-schedule button{width:100%;text-align:left;border:0}.season-schedule button small{display:block;color:var(--muted)}.season-schedule button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.players{gap:.3rem;grid-template-columns:1fr}.player-card{background:#f7faf8;border:1px solid var(--line);border-radius:.6rem;min-width:0}.player-card summary{padding:.45rem .65rem;min-height:38px;font-weight:700}.player-card summary span{min-width:0;color:inherit;overflow-wrap:anywhere}.player-card fieldset{border:0;padding:.3rem .65rem .65rem}.scorer-picks{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}.scorer-picks button{font-size:.875rem;min-height:38px;padding:.35rem .6rem}@media print{.players{grid-template-columns:repeat(2,1fr)}.player-card{break-inside:avoid}}.backup-panel{margin-top:1rem}.backup-panel summary{font-weight:700}.history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}.history-section{margin-top:1.4rem}.history-section h3{margin:0 0 .5rem}.history-section td{text-align:left;vertical-align:top;overflow-wrap:anywhere}.history-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.75rem 0}.history-metrics div{background:#edf5f0;padding:.5rem .65rem;border-radius:.5rem}.history-metrics strong{display:block;font-size:1.2rem}.history-section ul{padding-left:1.2rem}.history-section li{margin:.35rem 0}</style>
+<main>
+<header><div class="meta">FIRST PRACTICE · 60 MINUTES · 7 PLAYERS</div>
+<h1>Courtside</h1><p>Run the drills, track what you see, and pick a focus for next time.</p></header>
+<nav aria-label="Coaching views">
+<button type="button" data-view="timeline" aria-pressed="true">Practice plan</button>
+<button type="button" data-view="tracker" aria-pressed="false">Player tracker</button>
+<button type="button" data-view="review" aria-pressed="false">Next practice</button>
+<button type="button" data-view="games" aria-pressed="false">Game rotations</button>
+<button type="button" data-view="history" aria-pressed="false">History</button>
+</nav>
+<div class="toolbar"><span id="saveState" class="small" role="status"></span><button type="button" id="print">Print coaching sheet</button></div>
+<section class="panel" id="timeline"><h2 id="planHeading">60-minute practice plan</h2><label class="no-print">Saved practices <select id="practiceSelect"></select></label><p class="small" id="practiceFocus" hidden></p><p class="small" id="progress"></p><div id="drills"></div><div class="game-actions no-print"><button type="button" id="practiceComplete">Mark practice complete</button></div>
+<div class="score-area" id="participation"><h3>Equal participation in 3-on-3</h3>
+<p>With seven players, run seven 2-minute rounds. Each player sits once, plays 12 minutes, and starts one round with the ball.</p>
+<div class="tablewrap"><table aria-label="Practice participation rotation"><thead><tr><th scope="col">Round</th><th scope="col">Rests</th><th scope="col">Starts with the ball</th><th scope="col">Done</th></tr></thead><tbody id="participationRounds"></tbody></table></div>
+<p class="small">Mark each player when she gets a touch during play. If someone hasn’t touched the ball yet, start the next possession with her.</p>
+<div id="participationTouches" class="touches"></div></div></section>
+<section class="panel" id="tracker" hidden><h2>Player observations</h2><p class="small">7 players · Tap a name to open her notes and jersey number.</p>
+<p class="small">Leave skills you haven’t seen blank. Use “With cue” when a reminder helped and “Independent” when she did it on her own.</p><details class="no-print"><summary>Import roster CSV</summary><label for="rosterImport">Roster CSV</label><input id="rosterImport" type="file" accept=".csv,text/csv"><p class="small" id="importStatus" role="status">Enter the roster below or restore your Courtside backup. Jersey numbers are optional.</p></details><div id="players" class="players"></div></section>
+<section class="panel" id="review" hidden><h2>Plan the next practice</h2>
+<div class="hint"><strong>Match the drill to what you saw</strong><ul>
+<li>Loses the ball while moving → walking dribble and stop.</li>
+<li>Passes are hard to catch → shorter partner passes.</li>
+<li>Passes well in pairs but crowds the ball in games → 2-on-1 getting open.</li>
+<li>Heaves close shots → move closer to the hoop.</li>
+<li>Only a few players touch the ball → rotate who starts each possession.</li>
+</ul></div>
+<div id="reviewFields"></div>
+<div class="game-actions no-print"><button type="button" id="createPractice">Create next practice</button><button type="button" id="editPractice" hidden>Edit selected plan</button></div>
+<div id="practiceEditor" class="no-print" hidden>
+<h3 id="editorHeading">New practice plan</h3>
+<div id="practiceDraft"></div>
+<p id="draftStatus" role="status"></p>
+<div class="game-actions"><button type="button" id="savePractice">Save practice</button><button type="button" id="cancelPractice">Cancel</button></div>
+</div></section>
+
+<section class="panel" id="games" hidden>
+<h2>Equal Playing Time Chart</h2>
+<details id="schedule" class="no-print season-schedule"><summary>Season schedule</summary><ul id="scheduleList"></ul></details>
+<div class="gamebar"><label>Saved games <select id="gameSelect"></select></label><button type="button" id="newGame">New game</button></div>
+<div id="gameFields" class="gamefields"></div>
+<div class="timer-panel no-print" id="gameTimer"><h3>Rotation timer</h3>
+<div class="timer-settings"><label>Segment length <input id="timerLength" type="text" inputmode="decimal" placeholder="Minutes"></label><div><span id="timerSegment" class="small"></span><br><strong id="timerTime">—</strong></div></div>
+<div class="game-actions timer-actions"><button type="button" id="timerStart">Start</button><button type="button" id="timerReset">Reset</button><button type="button" id="timerNext">Next segment</button><button type="button" id="timerNotify" hidden>Enable browser alerts</button></div>
+<p id="timerStatus" class="small" role="status"></p></div>
+<div class="watch-panel no-print"><h3>Playing-time watch</h3>
+<p class="small" id="watchContext"></p>
+<ul id="watchList" class="watch-list"></ul>
+<p class="small">Keep completed segments accurate in the chart. The watch list uses those marks to count who actually played.</p></div>
+<p class="small no-print">Mark who's available, generate a rotation, then tap any segment to adjust it. Filled cells mean the player is on the court.</p>
+<div class="game-actions"><button type="button" id="generate">Generate rotation</button><button type="button" id="clearRotation">Clear rotation</button><button type="button" id="undoRotation" hidden>Undo clear</button><button type="button" id="gamePrint">Print game chart</button><button type="button" id="gameComplete">Mark game complete</button></div>
+<p id="rotationTarget" class="small"></p><p id="rotationCheck" class="small" aria-live="polite"></p>
+<div class="tablewrap"><table id="rotationTable"></table></div>
+<div class="score-area"><h3>Live scoring</h3>
+<div class="scoreboard" id="scoreboard" aria-live="polite"></div>
+<div class="score-controls no-print"><label>Period <select id="period"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option>OT</option></select></label>
+</div><div class="no-print"><strong id="scorerLabel">Scorer</strong><div id="scorer" class="scorer-picks" role="group" aria-labelledby="scorerLabel"></div></div>
+<div class="no-print"><p><strong>Our points</strong></p><div id="ourPoints" class="point-controls"></div>
+<p><strong>Opponent points</strong></p><div id="theirPoints" class="point-controls"></div>
+<p><button type="button" id="undoPoints">Undo last basket</button></p>
+<p id="scoreLog" class="score-log" aria-live="polite"></p></div>
+<div class="tablewrap"><table id="pointTable" aria-label="Points by period"></table></div></div>
+</section>
+<section class="panel no-print" id="history" hidden>
+<h2>Game and practice history</h2>
+<div class="history-controls">
+<label>Show <select id="historyType"><option value="games">Games</option><option value="practices">Practices</option></select></label>
+<label>Saved record <select id="historyRecord"></select></label>
+</div>
+<div id="historyReport"></div>
+</section>
+<details class="panel backup-panel no-print">
+<summary>Back up or restore Courtside data</summary>
+<p class="small">Download a backup from the Courtside copy that has your data. Open the destination copy and restore the file here.</p>
+<div class="game-actions"><button type="button" id="exportBackup">Download backup</button></div>
+<label for="restoreBackup">Restore backup</label><input type="file" id="restoreBackup" accept=".json,application/json">
+<p id="backupStatus" class="small" role="status"></p>
+</details></main>
+<script>
+'use strict';
+const drills = [
+ ['0–4','Team huddle','Introduce everyone and practice freezing on one clap.','“When I clap, freeze and look at me.”','Notice who responds to the signal and who benefits from a demonstration.'],
+ ['4–8','Warm-up and jump stops','Jog, shuffle, then walk into a two-foot stop on the clap.','“Land on both feet.” · Cae con ambos pies.','Can they land balanced?'],
+ ['8–12','Right- and left-hand dribbling','Dribble in place for 20 seconds per hand. Repeat or switch with a partner.','“Keep it low. Eyes up.” · Mantén el balón bajo. Mira al frente.','Compare control with each hand.'],
+ ['12–17','Red Light, Green Light','Walk and dribble on green. Stop on two feet and hold the ball on red. Start each round as a new turn.','“Stop and hold.” · Para y sujeta el balón.','Can they stop while keeping control?'],
+ ['17–19','Water break','Set up two pairs and one triangle for passing.','',''],
+ ['19–25','Chest and bounce passes','Start 5–6 feet apart. Try five chest passes and five bounce passes. Reverse direction in the triangle.','“Show your hands.” · Muestra las manos.','Are passes easy to catch? Are receivers ready?'],
+ ['25–31','Pass, move, and get open','Have the receiver move to an open spot before the pass. In the triangle, one player shadows the receiver. Rotate roles.','“Get open.” · Desmárcate.','Can they move into a clear passing lane?'],
+ ['31–40','Close-range shooting','Use two short lines and alternate sides. Each shooter rebounds her own shot. Switch lines halfway.','“Start close. Reach up.” · Empieza cerca. Extiéndete hacia arriba.','Can they reach the rim while staying balanced?'],
+ ['40–42','Water and teams','Make two teams of three and pick a rotation order for all seven players.','',''],
+ ['42–48','3-on-3 scrimmage','Start at the top. Use the equal participation chart below and rotate every two minutes. Watch a few possessions before coaching.','','Who gets touches? Do they crowd the ball or spread out?'],
+ ['48–57','3-on-3 with one cue','Continue the same rotation. Choose one cue based on what you saw and watch the next few possessions.','“Spread out.” · Sepárense. Or “Pass and move.” · Pasa y muévete.','Does the cue help? Does the behavior continue without a reminder?'],
+ ['57–60','Huddle and home challenge','Praise one specific action. Offer three rounds of 20 seconds of dribbling per hand as an optional home challenge.','','Ask which hand felt easier.']
+];
+const storageKey = 'courtside-first-practice-v1';
+const saveState = document.querySelector('#saveState');
+let data = {};
+try { data = JSON.parse(localStorage.getItem(storageKey)) || {}; saveState.textContent = 'Notes stay in this browser.'; }
+catch { saveState.textContent = 'Browser storage unavailable. Print to keep your notes.'; }
+function save(key, value) {
+ data[key] = value;
+ try { localStorage.setItem(storageKey, JSON.stringify(data)); saveState.textContent = 'Saved on this device'; }
+ catch { saveState.textContent = 'Browser storage unavailable. Print to keep your notes.'; }
+}
+const practices = Array.isArray(data.practices) ? data.practices : [];
+const practiceSelect = document.querySelector('#practiceSelect');
+let selectedPractice = practices.find(plan => plan.id === data.selectedPractice) || null;
+const sessionKey = key => selectedPractice ? 'practice-' + selectedPractice.id + '-' + key : key;
+function renderPractice() {
+ const steps = selectedPractice?.steps || drills;
+ practiceSelect.replaceChildren(new Option('First practice',''), ...practices.map(plan => new Option(plan.title,plan.id)));
+ practiceSelect.value = selectedPractice?.id || '';
+ document.querySelector('#planHeading').textContent = selectedPractice?.title || '60-minute practice plan';
+ const focus = document.querySelector('#practiceFocus');
+ focus.hidden = !selectedPractice?.focus;
+ focus.textContent = selectedPractice?.focus ? 'Team priority · ' + selectedPractice.focus : '';
+ document.querySelector('#editPractice').hidden = !selectedPractice;
+ updatePracticeFields();
+ updateCompletionButtons();
+ const list = document.querySelector('#drills');
+ list.replaceChildren();
+ const updateProgress = () => {
+  const count = list.querySelectorAll('input:checked').length;
+  document.querySelector('#progress').textContent = count + ' of ' + steps.length + ' blocks complete. Open a drill for instructions.';
+ };
+ steps.forEach(([time,title,how,cue,watch], index) => {
+  const row = document.createElement('div');
+  row.className = 'drill';
+  row.innerHTML = '<input type="checkbox"><details><summary><span></span><strong></strong></summary><p class="instructions"></p></details>';
+  row.querySelector('summary span').textContent = time;
+  row.querySelector('summary strong').textContent = title;
+  row.querySelector('.instructions').textContent = how;
+  for (const [label, value] of [['Say', cue], ['Watch', watch]]) {
+   if (!value) continue;
+   const p = document.createElement('p');
+   const bold = document.createElement('b');
+   bold.textContent = label + ' ';
+   p.append(bold, value);
+   row.querySelector('details').append(p);
+  }
+  const check = row.querySelector('input');
+  const key = sessionKey('drill-' + index);
+  check.setAttribute('aria-label', 'Mark ' + title + ' complete');
+  check.checked = data[key] === true;
+  check.addEventListener('change', () => { save(key, check.checked); updateProgress(); });
+  list.append(row);
+ });
+ updateProgress();
+ renderParticipation();
+}
+function addField(parent, labelText, key, type, options = []) {
+ const label = document.createElement('label');
+ label.textContent = labelText;
+ const input = document.createElement(type);
+ if (type === 'input') input.type = 'text';
+ if (type === 'textarea') input.rows = 2;
+ options.forEach(([value, title]) => input.add(new Option(title, value)));
+ input.dataset.field = key;
+ input.value = data[key] ?? '';
+ input.addEventListener('input', () => save(isPracticeField(input) ? sessionKey(key) : key, input.value));
+ label.append(input);
+ parent.append(label);
+}
+function isPracticeField(input) {
+ return Boolean(input.closest('#reviewFields')) || Boolean(input.closest('#players') && !/-(name|jersey)$/.test(input.dataset.field));
+}
+function updatePracticeFields() {
+ document.querySelectorAll('#players [data-field], #reviewFields [data-field]').forEach(input => {
+  if (isPracticeField(input)) input.value = data[sessionKey(input.dataset.field)] ?? '';
+ });
+}
+const ratings = [['','Unobserved'],['practice','Needs reps'],['cue','With cue'],['independent','Independent']];
+for (let i = 1; i <= 7; i++) {
+ const disclosure = document.createElement('details');
+ disclosure.className = 'player-card';
+ const summary = document.createElement('summary');
+ const heading = document.createElement('span');
+ heading.textContent = data[i + '-name'] || 'Player ' + i;
+ summary.append(heading);
+ const card = document.createElement('fieldset');
+ card.setAttribute('aria-label','Player ' + i + ' observations');
+ card.innerHTML = '<div class="skills"></div>';
+ const skills = card.querySelector('.skills');
+ addField(card, 'Name or initials', i + '-name', 'input');
+ addField(card, 'Jersey number', i + '-jersey', 'input');
+ card.append(skills);
+ ['Right-hand dribble','Left-hand dribble','Stop balanced','Pass and catch','Get open','Close shot'].forEach(skill => addField(skills, skill, i + '-' + skill, 'select', ratings));
+ addField(card, 'Quick observation', i + '-note', 'textarea');
+ card.querySelector('[data-field="' + i + '-name"]').addEventListener('input', event => {
+  heading.textContent = event.target.value || 'Player ' + i;
+ });
+ disclosure.append(summary,card);
+ document.querySelector('#players').append(disclosure);
+}
+const review = document.querySelector('#reviewFields');
+['What worked','Where several players struggled','One team priority','Drill to run next time'].forEach(title => addField(review, title, title, 'textarea'));
+const nav = document.querySelectorAll('[data-view]');
+nav.forEach(button => button.addEventListener('click', () => {
+ nav.forEach(tab => {
+  const selected = tab === button;
+  tab.setAttribute('aria-pressed', String(selected));
+  document.getElementById(tab.dataset.view).hidden = !selected;
+ });
+}));
+let closedForPrint = [];
+window.addEventListener('beforeprint', () => {
+ closedForPrint = [...document.querySelectorAll('details:not([open])')];
+ closedForPrint.forEach(detail => detail.open = true);
+ document.body.classList.toggle('print-game', !document.querySelector('#games').hidden);
+});
+window.addEventListener('afterprint', () => { closedForPrint.forEach(detail => detail.open = false); document.body.classList.remove('print-game'); });
+document.querySelector('#print').addEventListener('click', () => window.print());
+const gameFields = document.querySelector('#gameFields');
+const gameSelect = document.querySelector('#gameSelect');
+const rotationTable = document.querySelector('#rotationTable');
+const gameList = Array.isArray(data.games) ? data.games : [];
+const scheduleDateFormat = new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+function rosterForGame(previous) {
+ return Array.from({length:7}, (_,index) => ({
+  name: data[(index + 1) + '-name'] || previous?.players[index]?.name || '',
+  jersey: data[(index + 1) + '-jersey'] || previous?.players[index]?.jersey || '',
+  present:true,
+  segments:Array(8).fill(false)
+ }));
+}
+function comparableDate(value) {
+ const parsed = Date.parse(value);
+ return Number.isFinite(parsed) ? new Date(parsed).toISOString().slice(0,10) : '';
+}
+if (gameList.some(game => game.players.length < 7)) {
+ for (const game of gameList) {
+  if (game.players.length < 7) game.players = rosterForGame().map((player,index) => game.players[index] || player);
+ }
+ save('games',gameList);
+}
+function orderedGames() {
+ return [...gameList].sort((a,b) => (comparableDate(a.date) || '9999').localeCompare(comparableDate(b.date) || '9999'));
+}
+let currentGame = gameList.find(game => game.id === data.activeGame) || orderedGames()[0];
+function newGame() {
+ currentGame = {
+  id: crypto.randomUUID(), number: String(gameList.length + 1), team: currentGame?.team || '',
+  opponent:'', date:'', venue:'', startTime:'', endTime:'', score:'', result:'', players:rosterForGame(currentGame)
+ };
+ gameList.push(currentGame);
+ persistGame();
+ renderGame();
+}
+function persistGame() {
+ save('activeGame', currentGame.id);
+ save('games', gameList);
+}
+function gameScheduleLabel(game) {
+ const iso = comparableDate(game.date);
+ const date = iso ? scheduleDateFormat.format(new Date(iso)) : game.date;
+ const time = [game.startTime,game.endTime].filter(Boolean).join(' – ');
+ return [date,time && time + ' ET',game.venue].filter(Boolean).join(' · ');
+}
+function updateGameList() {
+ const sorted = orderedGames();
+ gameSelect.replaceChildren(...sorted.map(game => new Option(
+  (game.opponent ? 'vs. ' + game.opponent : 'Game ' + (game.number || '—')) +
+  (gameScheduleLabel(game) ? ' · ' + gameScheduleLabel(game) : ''), game.id)));
+ gameSelect.value = currentGame.id;
+ const scheduleList = document.querySelector('#scheduleList');
+ scheduleList.replaceChildren();
+ sorted.filter(game => game.scheduleId).forEach(game => {
+  const row = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-current', String(game === currentGame));
+  const line = document.createElement('small');
+  line.textContent = gameScheduleLabel(game);
+  button.append('vs. ' + game.opponent,line);
+  button.addEventListener('click', () => {
+   currentGame = game;
+   persistGame();
+   renderGame();
+   document.querySelector('#schedule').open = false;
+   gameSelect.focus();
+  });
+  row.append(button);
+  scheduleList.append(row);
+ });
+}
+function renderGame() {
+ updateGameList();
+ gameFields.replaceChildren();
+ for (const [key, title] of [['number','Game #'],['date','Date'],['team','Team'],['opponent','Opponent'],['venue','Home or away'],['startTime','Start (ET)'],['endTime','End (ET)'],['result','Final result'],['score','Score']]) {
+  const label = document.createElement('label');
+  const input = document.createElement(key === 'result' ? 'select' : 'input');
+  label.textContent = title;
+  if (key === 'result') [['','—'],['W','W'],['L','L'],['T','T']].forEach(([v,t]) => input.add(new Option(t,v)));
+  else input.type = 'text';
+  input.value = currentGame[key] ?? '';
+  input.addEventListener('input', () => { currentGame[key] = input.value; persistGame(); updateGameList(); if (key === 'team' || key === 'opponent') renderScore(); if (key === 'result') updateCompletionButtons(); });
+  label.append(input);
+  gameFields.append(label);
+ }
+ renderRotation();
+ renderScore();
+ loadGameTimer();
+ updateCompletionButtons();
+}
+function addCell(row, child, className = '') {
+ const cell = row.insertCell();
+ if (typeof child === 'string') cell.textContent = child;
+ else cell.append(child);
+ cell.className = className;
+}
+function total(player) { return player.segments.filter(Boolean).length; }
+function renderRotation() {
+ const players = currentGame.players;
+ const available = players.filter(player => player.present).length;
+ const target = document.querySelector('#rotationTarget');
+ const base = available ? Math.floor(40 / available) : 0;
+ const extra = available ? 40 % available : 0;
+ target.textContent = available < 5
+  ? 'At least five available players are needed for a full rotation.'
+  : available + ' available · ' + (extra ? extra + ' play ' + (base + 1) + ' segments and ' + (available - extra) + ' play ' + base : 'everyone plays ' + base + ' segments') + '.';
+ document.querySelector('#generate').disabled = available < 5;
+ rotationTable.innerHTML = '<thead><tr><th rowspan="2">Player</th><th rowspan="2">#</th><th rowspan="2" class="no-print">Available</th>' +
+  [1,2,3,4].map(q => '<th colspan="2" scope="colgroup">Q' + q + '</th>').join('') +
+  '<th rowspan="2">Total</th></tr><tr>' + Array(4).fill('<th scope="col">1st</th><th scope="col">2nd</th>').join('') + '</tr></thead>';
+ const body = rotationTable.createTBody();
+ players.forEach((player, index) => {
+  const row = body.insertRow();
+  row.classList.toggle('absent', !player.present);
+  const name = document.createElement('input');
+  name.type = 'text';
+  name.value = player.name || (data[(index + 1) + '-name'] ?? '');
+  name.placeholder = 'Player ' + (index + 1);
+  name.setAttribute('aria-label', 'Game player ' + (index + 1) + ' name');
+  name.addEventListener('input', () => { player.name = name.value; persistGame(); renderScore(); renderPlayingTimeWatch(); });
+  addCell(row, name);
+  const jersey = document.createElement('input');
+  jersey.type = 'text';
+  jersey.inputMode = 'numeric';
+  jersey.maxLength = 3;
+  jersey.style.minWidth = '3rem';
+  jersey.value = player.jersey || data[(index + 1) + '-jersey'] || '';
+  jersey.setAttribute('aria-label', 'Game player ' + (index + 1) + ' jersey number');
+  jersey.addEventListener('input', () => { player.jersey = jersey.value; save((index + 1) + '-jersey', jersey.value); persistGame(); renderScore(); renderPlayingTimeWatch(); });
+  addCell(row, jersey);
+  const attendance = document.createElement('input');
+  attendance.type = 'checkbox';
+  attendance.checked = player.present;
+  attendance.setAttribute('aria-label', 'Player ' + (index + 1) + ' available');
+  attendance.addEventListener('change', () => { player.present = attendance.checked; persistGame(); renderRotation(); renderScore(); rotationTable.rows[index + 2].querySelector('input[type=checkbox]').focus(); });
+  addCell(row, attendance, 'no-print');
+  player.segments.forEach((selected, segment) => {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'segment';
+   button.textContent = selected && player.present ? '✓' : '·';
+   button.disabled = !player.present;
+   button.setAttribute('aria-pressed', String(selected && player.present));
+   button.setAttribute('aria-label', 'Player ' + (index + 1) + ', quarter ' + (Math.floor(segment / 2) + 1) + ', segment ' + (segment % 2 + 1));
+   button.addEventListener('click', () => {
+    delete currentGame.clearedRotation;
+    player.segments[segment] = !player.segments[segment];
+    const playing = player.segments[segment];
+    button.textContent = playing ? '✓' : '·';
+    button.setAttribute('aria-pressed', String(playing));
+    row.lastElementChild.textContent = total(player);
+    persistGame();
+    updateCounts();
+   });
+   addCell(row, button);
+  });
+  addCell(row, player.present ? String(total(player)) : '—');
+ });
+ const totals = rotationTable.createTFoot().insertRow();
+ addCell(totals, 'On court');
+ addCell(totals, '');
+ addCell(totals, '', 'no-print');
+ for (let segment = 0; segment < 8; segment++) addCell(totals, '');
+ addCell(totals, '');
+ updateCounts();
+}
+function updateCounts() {
+ const counts = rotationTable.tFoot.rows[0].cells;
+ const available = currentGame.players.filter(player => player.present);
+ const unevenSegments = [];
+ for (let segment = 0; segment < 8; segment++) {
+  const count = available.filter(player => player.segments[segment]).length;
+  if (count !== 5) unevenSegments.push(segment + 1);
+  counts[segment + 3].textContent = count + '/5';
+  counts[segment + 3].classList.toggle('count-warning', count !== 5);
+ }
+ const check = document.querySelector('#rotationCheck');
+ const low = Math.floor(40 / available.length);
+ const high = Math.ceil(40 / available.length);
+ const outside = available.some(player => total(player) < low || total(player) > high);
+ const anyAssigned = available.some(player => total(player));
+ document.querySelector('#clearRotation').disabled = !currentGame.players.some(player => total(player));
+ document.querySelector('#undoRotation').hidden = !currentGame.clearedRotation;
+ if (available.length < 5) check.textContent = '';
+ else if (!anyAssigned) check.textContent = currentGame.clearedRotation ? 'Rotation cleared. You can undo it or start a new lineup.' : 'Generate or enter a lineup to check playing time.';
+ else if (unevenSegments.length) check.textContent = 'Check segments ' + unevenSegments.join(', ') + '. Each needs exactly five players.';
+ else if (outside) check.textContent = 'Five on court each segment, but some player totals are outside the playing-time target.';
+ else check.textContent = 'Balanced rotation · five on court each segment, and every player meets the target.';
+ check.classList.toggle('count-warning', anyAssigned && available.length >= 5 && (unevenSegments.length > 0 || outside));
+ renderPlayingTimeWatch();
+}
+document.querySelector('#generate').addEventListener('click', () => {
+ const roster = currentGame.players;
+ if (roster.some(player => total(player)) && !window.confirm('Replace this game’s existing rotation?')) return;
+ delete currentGame.clearedRotation;
+ roster.forEach(player => player.segments.fill(false));
+ const ordered = orderedGames();
+ const previousGames = ordered.slice(0, ordered.indexOf(currentGame));
+ const earlier = roster.map((_, i) => previousGames.reduce((sum, game) =>
+  sum + (game.players[i].present ? total(game.players[i]) : 0), 0));
+ const eligible = roster.map((player, index) => ({player,index})).filter(({player}) => player.present);
+ for (let segment = 0; segment < 8; segment++) {
+  eligible.sort((a,b) => total(a.player) - total(b.player) || earlier[a.index] - earlier[b.index] || a.index - b.index);
+  eligible.slice(0, 5).forEach(({player}) => { player.segments[segment] = true; });
+ }
+ persistGame();
+ renderRotation();
+});
+document.querySelector('#clearRotation').addEventListener('click', () => {
+ currentGame.clearedRotation = currentGame.players.map(player => [...player.segments]);
+ currentGame.players.forEach(player => player.segments.fill(false));
+ persistGame();
+ renderRotation();
+ document.querySelector('#undoRotation').focus();
+});
+document.querySelector('#undoRotation').addEventListener('click', () => {
+ if (!currentGame.clearedRotation) return;
+ currentGame.players.forEach((player,index) => { player.segments = currentGame.clearedRotation[index]; });
+ delete currentGame.clearedRotation;
+ persistGame();
+ renderRotation();
+ document.querySelector('#clearRotation').focus();
+});
+gameSelect.addEventListener('change', () => {
+ currentGame = gameList.find(game => game.id === gameSelect.value);
+ persistGame();
+ renderGame();
+});
+document.querySelector('#newGame').addEventListener('click', newGame);
+document.querySelector('#gamePrint').addEventListener('click', () => window.print());
+document.querySelector('[data-view=games]').addEventListener('click', () => {
+ if (!currentGame) newGame();
+ else renderGame();
+});
+const periodControl = document.querySelector('#period');
+const scorerControl = document.querySelector('#scorer');
+const scoringPeriods = ['Q1','Q2','Q3','Q4','OT'];
+function playerName(index) {
+ if (index < 0) return 'Unassigned';
+ const player = currentGame.players[index];
+ const name = player?.name || data[(index + 1) + '-name'] || 'Player ' + (index + 1);
+ const jersey = player?.jersey || data[(index + 1) + '-jersey'];
+ return jersey ? '#' + jersey + ' ' + name : name;
+}
+function renderScore() {
+ const events = currentGame.events || [];
+ periodControl.value = currentGame.period || 'Q1';
+ const scorers = [[-1,'Unassigned'], ...currentGame.players.flatMap((player,index) =>
+  player.present ? [[index,playerName(index)]] : [])];
+ const selected = scorers.some(([index]) => index === currentGame.scorer) ? currentGame.scorer : -1;
+ scorerControl.replaceChildren(...scorers.map(([index,name]) => {
+  const pick = document.createElement('button');
+  pick.type = 'button';
+  pick.textContent = name;
+  pick.setAttribute('aria-pressed',String(index === selected));
+  pick.addEventListener('click', () => {
+   currentGame.scorer = index;
+   for (const button of scorerControl.children) button.setAttribute('aria-pressed',String(button === pick));
+   persistGame();
+  });
+  return pick;
+ }));
+ const points = (side, period, player) => events.reduce((sum, event) =>
+  sum + (event.side === side && (!period || event.period === period) && (player === undefined || event.player === player) ? event.value : 0), 0);
+ const board = document.querySelector('#scoreboard');
+ board.replaceChildren();
+ for (const [side, label] of [['us', currentGame.team || 'Our team'],['them',currentGame.opponent || 'Opponent']]) {
+  const card = document.createElement('div');
+  const count = document.createElement('strong');
+  card.textContent = label;
+  count.textContent = points(side);
+  card.append(count);
+  board.append(card);
+ }
+ const table = document.querySelector('#pointTable');
+ table.innerHTML = '<thead><tr><th scope="col">Scorer</th>' + scoringPeriods.map(p => '<th scope="col">' + p + '</th>').join('') + '<th scope="col">Total</th></tr></thead>';
+ const body = table.createTBody();
+ const rows = currentGame.players.flatMap((player,index) => player.present || points('us',null,index) ? [[playerName(index),'us',index]] : []);
+ if (points('us',null,-1)) rows.push(['Unassigned','us',-1]);
+ rows.push(['Our total','us',undefined],['Opponent','them',undefined]);
+ for (const [name,side,index] of rows) {
+  const row = body.insertRow();
+  addCell(row,name,index === undefined ? 'point-total' : '');
+  scoringPeriods.forEach(period => addCell(row,String(points(side,period,index))));
+  addCell(row,String(points(side,null,index)),'point-total');
+ }
+ const last = events.at(-1);
+ document.querySelector('#scoreLog').textContent = last
+  ? 'Last entry · ' + last.period + ' · ' + (last.side === 'us' ? playerName(last.player) : 'Opponent') + ' +' + last.value
+  : 'No points recorded yet.';
+ document.querySelector('#undoPoints').disabled = !last;
+}
+function recordPoints(side, value) {
+ (currentGame.events ||= []).push({side,value,period:periodControl.value,player:side === 'us' && currentGame.players[currentGame.scorer]?.present ? currentGame.scorer : -1});
+ persistGame();
+ renderScore();
+}
+for (const [side,id] of [['us','ourPoints'],['them','theirPoints']]) {
+ for (const value of [1,2,3]) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = '+' + value;
+  button.setAttribute('aria-label', (side === 'us' ? 'Our team' : 'Opponent') + ' plus ' + value);
+  button.addEventListener('click', () => recordPoints(side,value));
+  document.getElementById(id).append(button);
+ }
+}
+periodControl.addEventListener('change', () => { currentGame.period = periodControl.value; persistGame(); });
+document.querySelector('#undoPoints').addEventListener('click', () => {
+ currentGame.events.pop();
+ persistGame();
+ renderScore();
+});
+document.querySelector('#rosterImport').addEventListener('change', async event => {
+ const file = event.target.files[0];
+ if (!file) return;
+ const status = document.querySelector('#importStatus');
+ try {
+  const rows = (await file.text()).trim().split(/\r?\n/);
+  if (rows.shift()?.replace(/^\uFEFF/, '').toLowerCase() !== 'name,jersey' || rows.length !== 7) throw new Error();
+  const roster = rows.map(row => row.split(',').map(value => value.trim()));
+  if (roster.some(row => row.length !== 2 || !row[0] || !/^\d{0,3}$/.test(row[1]))) throw new Error();
+  const existing = roster.some(([name], index) => data[(index + 1) + '-name'] && data[(index + 1) + '-name'] !== name);
+  if (existing && !window.confirm('Replace the names in the practice roster? Saved game lineups will keep their names.')) return;
+  roster.forEach(([name, jersey], index) => {
+   const slot = index + 1;
+   for (const [key, value] of [[slot + '-name', name], [slot + '-jersey', jersey || data[slot + '-jersey'] || '']]) {
+    save(key, value);
+    const field = document.querySelector('[data-field="' + key + '"]');
+    field.value = value;
+    if (key.endsWith('-name')) field.closest('.player-card').querySelector('summary span').textContent = value;
+   }
+   gameList.forEach(game => { if (!game.players[index].name) game.players[index].name = name; });
+  });
+  if (currentGame) persistGame();
+  status.textContent = 'Imported all seven players.';
+ } catch {
+  status.textContent = 'Use a CSV with a name,jersey header and seven player rows.';
+ } finally {
+  event.target.value = '';
+ }
+});
+const timer = document.querySelector('#gameTimer');
+const timerLength = document.querySelector('#timerLength');
+const timerStart = document.querySelector('#timerStart');
+const timerStatus = document.querySelector('#timerStatus');
+const notifyButton = document.querySelector('#timerNotify');
+let audio;
+const supportsNotifications = 'Notification' in window && typeof window.Notification.requestPermission === 'function';
+notifyButton.hidden = !supportsNotifications;
+function timerForGame() {
+ return currentGame.timer ||= { minutes:'', segment:0, remaining:null, end:null, finished:false };
+}
+function renderPlayingTimeWatch() {
+ const list = document.querySelector('#watchList');
+ const context = document.querySelector('#watchContext');
+ const clock = timerForGame();
+ const available = currentGame.players.map((player,index) => ({player,index})).filter(({player}) => player.present);
+ list.replaceChildren();
+ if (available.length < 5) {
+  context.textContent = 'Mark at least five players available to see the playing-time limit.';
+  return;
+ }
+ const cap = Math.ceil(40 / available.length);
+ const thisSegment = 'Q' + (Math.floor(clock.segment / 2) + 1) + ' · Segment ' + (clock.segment % 2 + 1);
+ context.textContent = thisSegment + ' · Maximum ' + cap + ' of 8 segments per player for this roster size.';
+ const usedThrough = clock.segment + Number(clock.finished);
+ const entries = available.map(({player,index}) => {
+  const played = player.segments.slice(0,usedThrough).filter(Boolean).length;
+  const inLineup = !clock.finished && player.segments[clock.segment];
+  const after = played + Number(inLineup);
+  return {index,played,inLineup,after};
+ }).sort((a,b) => b.after - a.after || b.played - a.played || a.index - b.index);
+ for (const {index,played,inLineup,after} of entries) {
+  const item = document.createElement('li');
+  const info = document.createElement('div');
+  const name = document.createElement('strong');
+  name.textContent = playerName(index);
+  const tally = document.createElement('small');
+  tally.textContent = played + ' played' + (inLineup ? ' · ' + after + '/' + cap + ' after this segment' : ' · limit ' + cap);
+  info.append(name,tally);
+  const status = document.createElement('span');
+  status.className = 'watch-status';
+  if (played > cap) { status.textContent = 'Over limit'; status.classList.add('over'); }
+  else if (after > cap) { status.textContent = 'Sit this segment'; status.classList.add('over'); }
+  else if (played === cap) { status.textContent = 'At limit'; status.classList.add('warn'); }
+  else if (inLineup && after === cap) { status.textContent = 'Last segment'; status.classList.add('warn'); }
+  else if (cap - after === 1) { status.textContent = '1 left'; status.classList.add('warn'); }
+  else status.textContent = (cap - after) + ' left';
+  item.append(info,status);
+  list.append(item);
+ }
+}
+function loadGameTimer() {
+ timerLength.value = timerForGame().minutes;
+ timerStatus.textContent = '';
+ refreshTimer();
+ renderPlayingTimeWatch();
+}
+function refreshTimer() {
+ if (!currentGame) return;
+ const clock = timerForGame();
+ let remaining = clock.end ? Math.max(0, clock.end - Date.now()) : clock.remaining;
+ if (clock.end && remaining === 0) {
+  clock.end = null;
+  clock.remaining = 0;
+  clock.finished = true;
+  persistGame();
+  buzz();
+  renderPlayingTimeWatch();
+ }
+ if (remaining === null && Number(clock.minutes) > 0) remaining = Number(clock.minutes) * 60000;
+ const seconds = Math.ceil((remaining || 0) / 1000);
+ document.querySelector('#timerTime').textContent = remaining === null ? '—' : Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
+ document.querySelector('#timerSegment').textContent = 'Q' + (Math.floor(clock.segment / 2) + 1) + ' · Segment ' + (clock.segment % 2 + 1);
+ timer.classList.toggle('expired', clock.finished);
+ timerStart.textContent = clock.end ? 'Pause' : clock.remaining && !clock.finished ? 'Resume' : 'Start';
+ timerLength.disabled = Boolean(clock.end);
+ document.querySelector('#timerNext').disabled = clock.segment === 7 || Boolean(clock.end);
+ if (clock.finished) timerStatus.textContent = clock.segment === 7 ? 'Final segment complete.' : 'Time to rotate.';
+}
+function buzz() {
+ if (audio?.state === 'running') {
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.frequency.value = 660;
+  tone.connect(gain).connect(audio.destination);
+  gain.gain.setValueAtTime(.20,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime + .65);
+  tone.start();
+  tone.stop(audio.currentTime + .65);
+ }
+ if (supportsNotifications && Notification.permission === 'granted') {
+  try { new Notification('Courtside timer', {body:'The rotation segment is complete.'}); } catch {}
+ }
+}
+timerLength.addEventListener('input', () => {
+ const clock = timerForGame();
+ clock.minutes = timerLength.value;
+ clock.remaining = null;
+ clock.finished = false;
+ timerStatus.textContent = '';
+ persistGame();
+ refreshTimer();
+ renderPlayingTimeWatch();
+});
+timerStart.addEventListener('click', () => {
+ const clock = timerForGame();
+ if (clock.end) {
+  clock.remaining = Math.max(1, clock.end - Date.now());
+  clock.end = null;
+ } else {
+  const duration = Number(clock.minutes);
+  if (!(duration >= .01 && duration <= 60)) {
+   timerStatus.textContent = 'Enter a segment length between 0.01 and 60 minutes.';
+   return;
+  }
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (Audio) {
+   audio ||= new Audio();
+   audio.resume().catch(() => {});
+  }
+  clock.end = Date.now() + (clock.remaining || duration * 60000);
+  clock.finished = false;
+ }
+ timerStatus.textContent = '';
+ persistGame();
+ refreshTimer();
+ renderPlayingTimeWatch();
+});
+function resetTimer(advance) {
+ const clock = timerForGame();
+ if (advance) clock.segment++;
+ clock.end = null;
+ clock.remaining = null;
+ clock.finished = false;
+ timerStatus.textContent = '';
+ persistGame();
+ refreshTimer();
+ renderPlayingTimeWatch();
+}
+document.querySelector('#timerReset').addEventListener('click', () => resetTimer(false));
+document.querySelector('#timerNext').addEventListener('click', () => resetTimer(true));
+notifyButton.addEventListener('click', async () => {
+ try {
+  const permission = await Notification.requestPermission();
+  timerStatus.textContent = permission === 'granted'
+   ? 'Browser alerts enabled where supported. Keep the page open during play.'
+   : 'Browser alerts unavailable. The in-page timer and buzzer are still available.';
+ } catch {
+  timerStatus.textContent = 'Browser alerts unavailable. Keep this page open for the buzzer.';
+ }
+});
+setInterval(refreshTimer, 200);
+const editor = document.querySelector('#practiceEditor');
+const draftRoot = document.querySelector('#practiceDraft');
+const draftStatus = document.querySelector('#draftStatus');
+let editingPlan = null;
+function draftField(root, labelText, key, value, type = 'input') {
+ const label = document.createElement('label');
+ label.textContent = labelText;
+ const field = document.createElement(type);
+ if (type === 'input') field.type = key === 'minutes' ? 'number' : 'text';
+ if (key === 'minutes') { field.min = '1'; field.max = '60'; }
+ field.dataset.draft = key;
+ field.value = value;
+ label.append(field);
+ root.append(label);
+ return field;
+}
+function updateDraftTotal() {
+ const total = [...draftRoot.querySelectorAll('[data-draft="minutes"]')].reduce((sum, input) => sum + Number(input.value), 0);
+ draftStatus.textContent = total + ' / 60 minutes';
+}
+const focusDrills = [
+ [/dribbl|ball control|pique/i,'Walking dribble and stop','Work in short lanes. Walk three controlled dribbles, then land on two feet. Switch hands each turn.','Keep it low. Eyes up.','Can she keep control while moving and stopping?'],
+ [/catch|receiv|bounce pass|chest pass/i,'Partner passing and catching','Start with partners five feet apart. Show hands before receiving. Alternate chest and bounce passes.','Show your hands.','Are the passes easy to catch?'],
+ [/spac|open|pass and move|passing|crowd/i,'2-on-1 getting open','In groups of three, two attackers try to complete a pass against one defender. Rotate after each turn.','Get open. · Desmárcate.','Does the receiver move into a clear passing lane?'],
+ [/shoot|layup|rim|shot/i,'Close-range shooting','Start one step from the basket. Alternate sides and retrieve your own rebound.','Start close. Reach up.','Can she reach the rim while staying balanced?']
+];
+function openPracticeEditor(plan) {
+ editingPlan = plan;
+ draftRoot.replaceChildren();
+ const priority = (data[sessionKey('One team priority')] || '').trim();
+ const drill = (data[sessionKey('Drill to run next time')] || '').trim();
+ document.querySelector('#editorHeading').textContent = plan ? 'Edit practice plan' : 'New practice plan';
+ draftField(draftRoot,'Practice name','title',plan?.title || 'Practice ' + (practices.length + 2));
+ draftField(draftRoot,'Team priority','focus',plan?.focus ?? priority);
+ const match = focusDrills.find(([pattern]) => pattern.test(drill + ' ' + priority));
+ const focused = match?.slice(1) || ['Team focus drill','Demonstrate the skill, run short turns, then let players repeat.','Use one short cue.','Look for the skill in the scrimmage.'];
+ const focusStep = [drill || focused[0], drill && (!match || !match[0].test(drill)) ? 'Demonstrate your chosen drill, then run short turns and repeat.' : focused[1], focused[2], focused[3]];
+ const blocks = plan ? plan.steps.map(([time,...details]) => {
+  const [start,end] = time.split('–').map(Number);
+  return [end-start,...details];
+ }) : [
+  [8,'Huddle and warm-up','Review the focus and warm up with jogging, shuffles, and jump stops.','Land on both feet.','Can they stop balanced?'],
+  [10,'Ball handling and partner passing','Alternate hands while dribbling, then practice quick chest and bounce passes.','Eyes up. Show your hands.','Can players control the ball and catch cleanly?'],
+  [2,'Water break','Set up the focus drill.','',''],
+  [18,...focusStep],
+  [2,'Water break','Set up 3-on-3 and pick the substitution order.','',''],
+  [17,'3-on-3 scrimmage','Use the equal participation chart for seven 2-minute rounds. Coach one cue from the focus drill.','Repeat the focus cue.','Does the skill show up during play?'],
+  [3,'Huddle and home practice','Praise a specific example of the focus skill and give one optional at-home exercise.','','']
+ ];
+ for (const [minutes,title,setup,cue,watch] of blocks) {
+  const card = document.createElement('fieldset');
+  card.className = 'practice-block';
+  const header = document.createElement('div');
+  header.className = 'block-fields';
+  draftField(header,'Activity','activity',title);
+  draftField(header,'Minutes','minutes',minutes);
+  card.append(header);
+  draftField(card,'How to run it','setup',setup,'textarea');
+  draftField(card,'What to say','cue',cue);
+  draftField(card,'What to look for','watch',watch);
+  draftRoot.append(card);
+ }
+ editor.hidden = false;
+ updateDraftTotal();
+ editor.querySelector('input').focus();
+}
+draftRoot.addEventListener('input', updateDraftTotal);
+document.querySelector('#createPractice').addEventListener('click', () => openPracticeEditor(null));
+document.querySelector('#editPractice').addEventListener('click', () => openPracticeEditor(selectedPractice));
+document.querySelector('#cancelPractice').addEventListener('click', () => { editor.hidden = true; });
+document.querySelector('#savePractice').addEventListener('click', () => {
+ const value = (root,key) => root.querySelector('[data-draft="' + key + '"]').value.trim();
+ const title = value(draftRoot,'title');
+ const focus = value(draftRoot,'focus');
+ let elapsed = 0;
+ const blocks = [...draftRoot.querySelectorAll('fieldset')];
+ if (!title || blocks.some(block => !value(block,'activity') || !/^[1-9]\d*$/.test(value(block,'minutes')))) {
+  draftStatus.textContent = 'Give the practice and each activity a name, and use whole minutes greater than zero.';
+  return;
+ }
+ const steps = blocks.map(block => {
+  const start = elapsed;
+  elapsed += Number(value(block,'minutes'));
+  return [start + '–' + elapsed, ...['activity','setup','cue','watch'].map(key => value(block,key))];
+ });
+ if (elapsed !== 60) {
+  draftStatus.textContent = 'Adjust the activity lengths to total 60 minutes. Current total is ' + elapsed + '.';
+  return;
+ }
+ const plan = editingPlan || {id:crypto.randomUUID()};
+ Object.assign(plan,{title,focus,steps});
+ if (!editingPlan) practices.push(plan);
+ save('practices',practices);
+ selectPractice(plan);
+ document.querySelector('[data-view="timeline"]').click();
+});
+function selectPractice(plan) {
+ selectedPractice = plan;
+ save('selectedPractice', plan?.id || '');
+ editor.hidden = true;
+ renderPractice();
+}
+practiceSelect.addEventListener('change', () => selectPractice(practices.find(plan => plan.id === practiceSelect.value) || null));
+function renderParticipation() {
+ const rounds = document.querySelector('#participationRounds');
+ const touches = document.querySelector('#participationTouches');
+ const names = Array.from({length:7}, (_,i) => data[(i + 1) + '-name'] || 'Player ' + (i + 1));
+ rounds.replaceChildren();
+ touches.replaceChildren();
+ function checkbox(key, name) {
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = data[key] === true;
+  input.setAttribute('aria-label', name);
+  input.addEventListener('change', () => save(key, input.checked));
+  return input;
+ }
+ names.forEach((name,index) => {
+  const row = rounds.insertRow();
+  addCell(row, String(index + 1));
+  addCell(row, name);
+  addCell(row, names[(index + 1) % names.length]);
+  addCell(row, checkbox(sessionKey('round-' + index), 'Round ' + (index + 1) + ' complete'));
+  const label = document.createElement('label');
+  label.append(checkbox(sessionKey('touch-' + index), name + ' touched the ball'), name);
+  touches.append(label);
+ });
+}
+document.querySelector('[data-view=timeline]').addEventListener('click', renderParticipation);
+const historyType = document.querySelector('#historyType');
+const historyRecord = document.querySelector('#historyRecord');
+const historyReport = document.querySelector('#historyReport');
+const practiceCompleted = plan => Boolean(data[practiceKey(plan,'completedAt')]);
+function practiceKey(plan,key) {
+ return plan ? 'practice-' + plan.id + '-' + key : key;
+}
+function gameCompleted(game) {
+ return Boolean(game && (game.completed ?? Boolean(game.result)));
+}
+function updateCompletionButtons() {
+ const practiceButton = document.querySelector('#practiceComplete');
+ practiceButton.textContent = practiceCompleted(selectedPractice) ? 'Reopen practice' : 'Mark practice complete';
+ const gameButton = document.querySelector('#gameComplete');
+ gameButton.textContent = gameCompleted(currentGame) ? 'Reopen game' : 'Mark game complete';
+}
+document.querySelector('#practiceComplete').addEventListener('click', () => {
+ save(sessionKey('completedAt'),practiceCompleted(selectedPractice) ? '' : new Date().toISOString());
+ updateCompletionButtons();
+});
+document.querySelector('#gameComplete').addEventListener('click', () => {
+ currentGame.completed = !gameCompleted(currentGame);
+ persistGame();
+ updateCompletionButtons();
+});
+function historyBlock(parent,title) {
+ const section = document.createElement('div');
+ section.className = 'history-section';
+ const heading = document.createElement('h3');
+ heading.textContent = title;
+ section.append(heading);
+ parent.append(section);
+ return section;
+}
+function historyText(parent,value,className = '') {
+ const p = document.createElement('p');
+ p.textContent = value;
+ p.className = className;
+ parent.append(p);
+}
+function historyMetrics(parent,entries) {
+ const row = document.createElement('div');
+ row.className = 'history-metrics';
+ for (const [label,value] of entries) {
+  const box = document.createElement('div');
+  const metric = document.createElement('strong');
+  metric.textContent = value;
+  box.append(metric,label);
+  row.append(box);
+ }
+ parent.append(row);
+}
+function historyTable(parent,headers,rows) {
+ const wrap = document.createElement('div');
+ wrap.className = 'tablewrap';
+ const table = document.createElement('table');
+ const row = table.createTHead().insertRow();
+ headers.forEach(value => {
+  const th = document.createElement('th');
+  th.scope = 'col';
+  th.textContent = value;
+  row.append(th);
+ });
+ const body = table.createTBody();
+ rows.forEach(values => {
+  const row = body.insertRow();
+  values.forEach(value => addCell(row,String(value)));
+ });
+ wrap.append(table);
+ parent.append(wrap);
+}
+function openRecordButton(parent,label,open) {
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.textContent = label;
+ button.addEventListener('click',open);
+ parent.append(button);
+}
+function scoreTotals(game) {
+ return (game.events || []).reduce((totals,event) => {
+  totals[event.side] += event.value;
+  if (event.side === 'us' && event.player >= 0) totals.players[event.player] += event.value;
+  return totals;
+ },{us:0,them:0,players:Array(7).fill(0)});
+}
+function renderGameHistory(game) {
+ const selected = historyBlock(historyReport,game.opponent ? 'vs. ' + game.opponent : 'Game ' + game.number);
+ const schedule = gameScheduleLabel(game);
+ if (schedule) historyText(selected,schedule,'small');
+ const recorded = scoreTotals(game);
+ const complete = gameCompleted(game);
+ const assigned = game.players.filter(player => player.present).reduce((sum,player) => sum + total(player),0);
+ const periods = complete ? 8 : (game.timer?.segment || 0) + Number(Boolean(game.timer?.finished));
+ historyMetrics(selected,[
+  ['Game status',complete ? 'Completed' : periods || game.events?.length ? 'In progress' : 'Scheduled'],
+  ['Score',complete && game.score ? game.score : game.events?.length ? recorded.us + '–' + recorded.them : game.score || '—'],
+  ['Completed segments',periods + '/8'],
+  ['Lineup spots marked',assigned + '/40']
+ ]);
+ if (!complete) historyText(selected,'Player totals below include completed timer segments only. Mark the game complete after confirming the chart matches who played.','small');
+ historyTable(selected,['Player','Points logged','Segments played','Segments marked'],game.players.map((player,index) => [
+  player.name || data[(index + 1) + '-name'] || 'Player ' + (index + 1),
+  recorded.players[index],
+  player.present ? player.segments.slice(0,periods).filter(Boolean).length : 'Absent',
+  player.present ? total(player) : '—'
+ ]));
+ openRecordButton(selected,'Open game',() => {
+  currentGame = game;
+  persistGame();
+  document.querySelector('[data-view=games]').click();
+ });
+ const finished = gameList.filter(gameCompleted);
+ const seasonSummary = historyBlock(historyReport,'Completed-game totals');
+ historyText(seasonSummary,finished.length + ' completed ' + (finished.length === 1 ? 'game' : 'games') + ' included. Point totals use baskets logged by player.','small');
+ const scores = finished.map(game => scoreTotals(game));
+ historyTable(seasonSummary,['Player','Games available','Segments played','Points logged'],
+  Array.from({length:7},(_,index) => {
+   const players = finished.map(game => game.players[index]).filter(player => player?.present);
+   return [data[(index+1) + '-name'] || 'Player ' + (index+1),players.length,
+    players.reduce((sum,player) => sum + total(player),0),
+    scores.reduce((sum,score) => sum + score.players[index],0)];
+  }));
+}
+const historySkills = ['Right-hand dribble','Left-hand dribble','Stop balanced','Pass and catch','Get open','Close shot'];
+function renderPracticeHistory(plan) {
+ const selected = historyBlock(historyReport,plan?.title || 'First practice');
+ const steps = plan?.steps || drills;
+ const checked = steps.filter((_,index) => data[practiceKey(plan,'drill-' + index)]).length;
+ const touches = Array.from({length:7},(_,index) => data[practiceKey(plan,'touch-' + index)]).filter(Boolean).length;
+ const rounds = Array.from({length:7},(_,index) => data[practiceKey(plan,'round-' + index)]).filter(Boolean).length;
+ historyMetrics(selected,[['Status',practiceCompleted(plan) ? 'Completed' : 'Open'],['Activities checked',checked + '/' + steps.length],
+  ['3-on-3 rounds marked',rounds + '/7'],['Players with a touch',touches + '/7']]);
+ const notes = ['What worked','Where several players struggled','One team priority','Drill to run next time'];
+ if (plan?.focus) historyText(selected,'Practice focus · ' + plan.focus);
+ notes.forEach(key => {
+  const value = data[practiceKey(plan,key)];
+  if (value) historyText(selected,key + ' · ' + value);
+ });
+ const rows = Array.from({length:7},(_,index) => {
+  const player = index + 1;
+  const values = historySkills.map(skill => data[practiceKey(plan,player + '-' + skill)]);
+  return [data[player + '-name'] || 'Player ' + player,...values.map(value => ratings.find(([id]) => id === value)?.[1] || '—'),
+   data[practiceKey(plan,player + '-note')] || '—'];
+ });
+ const observations = historyBlock(selected,'Player observations');
+ historyTable(observations,['Player',...historySkills,'Notes'],rows);
+ const focus = historyBlock(selected,'Team skills to revisit');
+ const gaps = historySkills.map((skill,index) => [skill,rows.filter(row => ['Needs reps','With cue'].includes(row[index+1])).length])
+  .filter(([,count]) => count > 0).sort((a,b) => b[1]-a[1]);
+ historyText(focus,gaps.length ? gaps.map(([skill,count]) => skill + ' · ' + count + ' of 7 needed reps or a cue').join(' | ') : 'No skills marked as needing reps or a cue for this practice.','small');
+ openRecordButton(selected,'Open practice',() => {
+  selectPractice(plan);
+  document.querySelector('[data-view=timeline]').click();
+ });
+}
+function renderHistoryReport() {
+ historyReport.replaceChildren();
+ if (historyType.value === 'games') {
+  const game = gameList.find(game => game.id === historyRecord.value);
+  if (game) renderGameHistory(game);
+  else historyText(historyReport,'Add a game under Game rotations or restore a Courtside backup.');
+ } else renderPracticeHistory(practices.find(plan => plan.id === historyRecord.value) || null);
+}
+function renderHistory() {
+ if (historyType.value === 'games') {
+  historyRecord.replaceChildren(...orderedGames().map(game => new Option(
+   [game.opponent ? 'vs. ' + game.opponent : 'Game ' + game.number,gameScheduleLabel(game)]
+    .filter(Boolean).join(' · '),game.id)));
+  historyRecord.value = currentGame?.id || historyRecord.options[0]?.value || '';
+ } else {
+  historyRecord.replaceChildren(new Option('First practice',''),...practices.map(plan => new Option(plan.title,plan.id)));
+  historyRecord.value = selectedPractice?.id || '';
+ }
+ renderHistoryReport();
+}
+document.querySelector('[data-view=history]').addEventListener('click',renderHistory);
+historyType.addEventListener('change',renderHistory);
+historyRecord.addEventListener('change',renderHistoryReport);
+renderPractice();
+document.querySelector('#exportBackup').addEventListener('click', () => {
+ const file = new Blob([JSON.stringify({format:'courtside-backup-v1',data},null,2)],{type:'application/json'});
+ const url = URL.createObjectURL(file);
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = 'Courtside-backup.json';
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+document.querySelector('#restoreBackup').addEventListener('change', async event => {
+ const file = event.target.files[0];
+ const status = document.querySelector('#backupStatus');
+ if (!file) return;
+ try {
+  const backup = JSON.parse(await file.text());
+  if (backup?.format !== 'courtside-backup-v1' || !backup.data || typeof backup.data !== 'object' || Array.isArray(backup.data)) {
+   status.textContent = 'Choose a Courtside backup JSON file.';
+   return;
+  }
+  if (!window.confirm('Replace the data in this copy of Courtside with the backup?')) return;
+  localStorage.setItem(storageKey,JSON.stringify(backup.data));
+  window.location.reload();
+ } catch {
+  status.textContent = 'Could not restore this backup. Check the file and browser storage.';
+ } finally {
+  event.target.value = '';
+ }
+});
+</script>
