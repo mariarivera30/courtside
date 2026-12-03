@@ -31,6 +31,11 @@ li p{margin:.2rem 0 0;color:var(--muted)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ae5617;outline-offset:2px}
 @media print{header,.actions,#shareStatus,#shareFallback,label,select{display:none!important}main{padding:0}section{border:0}li{break-inside:avoid}}
+#illustratedGuide{margin:1rem 0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:.55rem}
+#illustratedGuide summary{cursor:pointer;font-weight:700}
+figure{margin:.65rem 0 0}#guideImage{display:block;width:100%;height:auto}
+.download{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .72rem;border:1px solid #a6b4c3;border-radius:.55rem;color:var(--accent);font-weight:650;text-decoration:none}
+@media print{#illustratedGuide{display:none}}
 </style>
 <main>
 <header><a class="brand" href="./"><img src="./courtside-180.png" width="32" height="32" alt="">Courtside</a><button type="button" id="language" lang="es">Español</button></header>
@@ -39,16 +44,18 @@ li p{margin:.2rem 0 0;color:var(--muted)}
 <p class="muted" id="intro">Optional 12-minute activities. Pick one routine and go at your own pace.</p>
 <label for="routine" id="routineLabel">Choose a routine</label>
 <select id="routine">
-<option value="dribbling">Dribbling and stopping</option>
+<option value="dribbling">Dribbling challenges</option>
 <option value="passing">Passing and catching</option>
-<option value="footwork">Layup footwork</option>
-<option value="defense">Defensive footwork</option>
 </select>
 <p id="equipment" class="muted"></p>
-<div class="actions"><button class="primary" id="share">Share routine</button><button id="copy">Copy link</button></div>
+<div class="actions"><button class="primary" id="share">Share routine</button><button id="copy">Copy link</button><a id="downloadGuide" class="download" download hidden>Download guide</a></div>
 <p id="shareStatus" class="muted" role="status"></p>
 <label id="shareFallback" hidden><span id="linkLabel">Routine link</span><input id="routineLink" readonly></label>
 <ol id="steps"></ol>
+<details id="illustratedGuide" hidden>
+ <summary id="guideLabel">View the illustrated guide</summary>
+ <figure><img id="guideImage" width="1140" height="2760" loading="lazy" alt=""></figure>
+</details>
 <p class="muted" id="wrapUp"></p>
 </section>
 </main>
@@ -60,12 +67,14 @@ const copy = {
   choose:'Choose a routine',share:'Share routine',copy:'Copy link',link:'Routine link',copied:'Link copied. Paste it into an email or text.',
   unavailable:'Select and copy the link below.',shareText:'Here’s an optional 12-minute basketball routine to try at home.',
   wrap:'End by asking, “What felt easier by the last try?”',
+  illustrations:'View the illustrated guide',download:'Download guide',guideAlt:'Five illustrated dribbling challenges in English',
   routines:{
-   dribbling:{name:'Dribbling and stopping',equipment:'One ball and a clear, flat space. No hoop needed.',steps:[
-    [3,'Right hand, left hand','Dribble for 20 seconds with each hand. Rest and repeat. Keep the ball low and look up for a moment when you can.'],
-    [4,'Three dribbles and stop','Walk three dribbles, stop on both feet, and hold the ball. Try again with the other hand.'],
-    [3,'Change direction','Place two socks or cones a few steps apart. Walk and dribble around them, changing hands when you feel ready.'],
-    [2,'Finish with control','Pick the hand that feels harder and try three slow, balanced stops.']
+   dribbling:{name:'Dribbling challenges',equipment:'Grab a basketball and find a clear, flat spot. No hoop needed.',steps:[
+    [2,'Beat your best','Dribble in place. Count how many you get in a row with each hand. Try to beat your own number by one.'],
+    [2,'Eyes closed, feet still','Stand still and dribble low one to three times with your eyes closed. Open your eyes to reset. Keep your eyes open if you need more practice in place.'],
+    [3,'Two side steps','Keep your eyes open. Take two short steps to the right while dribbling, then stop. Try two steps to the left.'],
+    [2,'Two steps backward','Look behind you first. With your eyes open, dribble while taking two short steps backward, then stop.'],
+    [3,'Pivot after you stop','Take three dribbles, stop, and hold the ball. Keep one foot in the same spot and turn by stepping with the other. Then try the other foot.']
    ]},
    passing:{name:'Passing and catching',equipment:'One ball and a partner. For an indoor option, use rolled socks. No hoop needed.',steps:[
     [3,'Show your hands','Stand a few feet apart. Give your partner a target with your hands before each catch.'],
@@ -73,18 +82,7 @@ const copy = {
     [3,'Pass and move','After each pass, step to a clear spot and get ready for the next catch.'],
     [2,'Finish with ready hands','Try three catches in a row. If you’re practicing solo, gently toss and catch rolled socks, then move and reset.']
    ]},
-   footwork:{name:'Layup footwork',equipment:'A clear space. The first three drills need no hoop or ball.',steps:[
-    [3,'Walk the right-side steps','Step right, then left. Push up from your left foot and lift your right knee. Walk it slowly.'],
-    [3,'Walk the left-side steps','Step left, then right. Push up from your right foot and lift your left knee.'],
-    [4,'Practice a soft landing','Alternate sides. Land balanced and pause before going again. In a tight space, walk the steps without jumping.'],
-    [2,'Try a finish','If you have a hoop, take a few slow, close layups. Without a hoop, repeat the steps and reach toward an imaginary target.']
-   ]},
-   defense:{name:'Defensive footwork',equipment:'A clear space and two markers. A partner is optional.',steps:[
-    [3,'Find your stance','Bend your knees slightly and hold your balance. Walk a few steps and settle into your stance again.'],
-    [4,'Slide and stop','Slide two steps each way while keeping your feet from crossing. Pause in balance between turns.'],
-    [3,'Mirror a partner','Follow a partner who moves slowly side to side. If you’re alone, alternate directions between your markers.'],
-    [2,'Finish in control','Do three short rounds. After the last slide, freeze without taking an extra step.']
-   ]}
+
   }
  },
  es:{
@@ -92,12 +90,14 @@ const copy = {
   choose:'Escoge una rutina',share:'Compartir rutina',copy:'Copiar enlace',link:'Enlace de la rutina',copied:'Enlace copiado. Pégalo en un correo o mensaje.',
   unavailable:'Selecciona y copia el enlace de abajo.',shareText:'Aquí tienes una rutina opcional de baloncesto de 12 minutos para practicar en casa.',
   wrap:'Al terminar, pregunta: “¿Qué se te hizo más fácil en el último intento?”',
+  illustrations:'Ver guía ilustrada',download:'Descargar guía',guideAlt:'Cinco retos de drible ilustrados en español',
   routines:{
-   dribbling:{name:'Drible y parada',equipment:'Un balón y un espacio plano y despejado. No hace falta un aro.',steps:[
-    [3,'Mano derecha y mano izquierda','Bota el balón 20 segundos con cada mano. Descansa y repite. Bota bajito y levanta la mirada un momento cuando puedas.'],
-    [4,'Tres dribles y una parada','Camina dando tres dribles, para con ambos pies y sujeta el balón. Repite con la otra mano.'],
-    [3,'Cambia de dirección','Pon dos medias enrolladas o conos a unos pasos de distancia. Camina y dribla alrededor. Cambia de mano cuando te sientas lista.'],
-    [2,'Termina con control','Usa la mano que te cuesta más y practica tres paradas lentas y equilibradas.']
+   dribbling:{name:'Retos de drible',equipment:'Usa un balón de baloncesto en un espacio plano y despejado. No hace falta un aro.',steps:[
+    [2,'Rompe tu récord','Driblea sin moverte. Cuenta cuántos dribles seguidos haces con cada mano. Intenta hacer uno más que en la ronda anterior.'],
+    [2,'Ojos cerrados, pies quietos','Quédate quieta y driblea bajito de una a tres veces con los ojos cerrados. Ábrelos antes de volver a empezar. Si todavía te cuesta driblear sin moverte, hazlo con los ojos abiertos.'],
+    [3,'Dos pasos de lado','Con los ojos abiertos, driblea mientras das dos pasos cortos hacia la derecha y detente. Prueba dos pasos hacia la izquierda.'],
+    [2,'Dos pasos hacia atrás','Primero mira que el espacio detrás de ti esté despejado. Con los ojos abiertos, driblea mientras das dos pasos cortos hacia atrás y detente.'],
+    [3,'Pivotea después de parar','Driblea tres veces, detente y sujeta el balón. Deja un pie fijo y gira dando un paso con el otro. Luego prueba con el otro pie.']
    ]},
    passing:{name:'Pasar y recibir',equipment:'Un balón y una persona que te acompañe. Adentro puedes usar medias enrolladas. No hace falta un aro.',steps:[
     [3,'Muestra las manos','Colóquense a unos pasos de distancia. Antes de recibir, muestra las manos para que tu pareja tenga un blanco.'],
@@ -105,18 +105,7 @@ const copy = {
     [3,'Pasa y muévete','Después de pasar, muévete a un espacio libre y prepárate para recibir otra vez.'],
     [2,'Termina con las manos listas','Intenta recibir tres pases seguidos. Si practicas sola, lanza y atrapa unas medias enrolladas suavemente, luego cambia de lugar.']
    ]},
-   footwork:{name:'Pasos para la bandeja',equipment:'Un espacio despejado. Los primeros tres ejercicios se pueden hacer sin balón ni aro.',steps:[
-    [3,'Camina los pasos del lado derecho','Da un paso con la derecha y luego con la izquierda. Impúlsate con el pie izquierdo y sube la rodilla derecha. Hazlo despacio.'],
-    [3,'Camina los pasos del lado izquierdo','Da un paso con la izquierda y luego con la derecha. Impúlsate con el pie derecho y sube la rodilla izquierda.'],
-    [4,'Practica una caída suave','Alterna los lados. Cae con equilibrio y haz una pausa. Si tienes poco espacio, camina los pasos sin saltar.'],
-    [2,'Prueba el tiro','Si tienes un aro, intenta unas bandejas lentas desde cerca. Si no, repite los pasos y estira el brazo hacia un blanco imaginario.']
-   ]},
-   defense:{name:'Pasos de defensa',equipment:'Un espacio despejado y dos marcas. Puedes practicar sola o con otra persona.',steps:[
-    [3,'Busca tu posición','Dobla un poco las rodillas y mantén el equilibrio. Camina unos pasos y vuelve a tu posición defensiva.'],
-    [4,'Desliza y para','Desliza dos pasos hacia cada lado sin cruzar los pies. Haz una pausa con equilibrio entre turnos.'],
-    [3,'Imita a tu pareja','Sigue a tu pareja mientras se mueve de lado a lado despacio. Si estás sola, alterna direcciones entre las marcas.'],
-    [2,'Termina con control','Haz tres rondas cortas. Después del último desplazamiento, quédate quieta sin dar un paso adicional.']
-   ]}
+
   }
  }
 };
@@ -145,6 +134,21 @@ function render() {
  toggle.textContent = language === 'en' ? 'Español' : 'English';
  for (const option of menu.options) option.textContent = words.routines[option.value].name;
  document.getElementById('equipment').textContent = routine.equipment;
+ const guide = document.getElementById('illustratedGuide');
+ const guideImage = document.getElementById('guideImage');
+ const downloadGuide = document.getElementById('downloadGuide');
+ const hasGuide = menu.value === 'dribbling';
+ guide.hidden = downloadGuide.hidden = !hasGuide;
+ if (hasGuide) {
+  const filename = language === 'es' ? 'Courtside_Retos_de_Drible_ES.png' : 'Courtside_Dribbling_Challenges_EN.png';
+  const path = './' + filename;
+  if (guideImage.getAttribute('src') !== path) guideImage.src = path;
+  guideImage.alt = words.guideAlt;
+  document.getElementById('guideLabel').textContent = words.illustrations;
+  downloadGuide.href = path;
+  downloadGuide.download = filename;
+  downloadGuide.textContent = words.download;
+ }
  const steps = document.getElementById('steps');
  steps.replaceChildren(...routine.steps.map(([minutes,title,instructions]) => {
   const step = document.createElement('li');
