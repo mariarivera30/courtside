@@ -84,7 +84,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 .practice-player-card summary{font-size:.875rem;padding:.2rem 0;min-height:32px}
 .practice-player-card fieldset{padding:.35rem 0 0}
 #playerExercise{max-width:30rem}
-</style>
+#timerSegment{display:block}</style>
 <main>
 <div class="app-top">
 <header class="app-brand">
@@ -155,7 +155,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 </div>
 <div class="game-mode no-print" id="game-clock">
 <div class="timer-panel no-print" id="gameTimer"><h3>Rotation timer</h3>
-<div class="timer-settings"><label>Segment length <input id="timerLength" type="text" inputmode="decimal" placeholder="Minutes"></label><div><span id="timerSegment" class="small"></span><br><strong id="timerTime">—</strong></div></div>
+<div class="timer-settings"><label>Segment length <input id="timerLength" type="text" inputmode="decimal" placeholder="Minutes"></label><div><span id="timerSegment" class="small" hidden></span><strong id="timerTime">—</strong></div></div>
 <div class="game-actions timer-actions"><button type="button" id="timerStart">Start</button><button type="button" id="timerReset">Reset</button><button type="button" id="timerNext">Next segment</button><button type="button" id="timerNotify" hidden>Enable browser alerts</button></div>
 <p id="timerStatus" class="small" role="status"></p></div>
 <div class="watch-panel no-print"><h3>Playing-time watch</h3>
@@ -752,7 +752,13 @@ let audio;
 const supportsNotifications = 'Notification' in window && typeof window.Notification.requestPermission === 'function';
 notifyButton.hidden = !supportsNotifications;
 function timerForGame() {
- return currentGame.timer ||= { minutes:'', segment:0, remaining:null, end:null, finished:false };
+ return currentGame.timer ||= { minutes:'', segment:null, remaining:null, end:null, finished:false };
+}
+function completedClockSegments(clock) {
+ return Math.max(clock?.completedSegments || 0,(clock?.segment ?? 0) + Number(Boolean(clock?.finished)));
+}
+function segmentLabel(segment) {
+ return 'Q' + (Math.floor(segment / 2) + 1) + ' · Segment ' + (segment % 2 + 1);
 }
 function renderPlayingTimeWatch() {
  const list = document.querySelector('#watchList');
@@ -765,12 +771,12 @@ function renderPlayingTimeWatch() {
   return;
  }
  const cap = Math.ceil(40 / available.length);
- const thisSegment = 'Q' + (Math.floor(clock.segment / 2) + 1) + ' · Segment ' + (clock.segment % 2 + 1);
+ const thisSegment = clock.segment === null ? 'No active segment' : segmentLabel(clock.segment);
  context.textContent = thisSegment + ' · Maximum ' + cap + ' of 8 segments per player for this roster size.';
- const usedThrough = clock.segment + Number(clock.finished);
+ const usedThrough = completedClockSegments(clock);
  const entries = available.map(({player,index}) => {
   const played = player.segments.slice(0,usedThrough).filter(Boolean).length;
-  const inLineup = !clock.finished && player.segments[clock.segment];
+  const inLineup = clock.segment !== null && clock.segment >= usedThrough && !clock.finished && player.segments[clock.segment];
   const after = played + Number(inLineup);
   return {index,played,inLineup,after};
  }).sort((a,b) => b.after - a.after || b.played - a.played || a.index - b.index);
@@ -808,6 +814,7 @@ function refreshTimer() {
   clock.end = null;
   clock.remaining = 0;
   clock.finished = true;
+  clock.completedSegments = completedClockSegments(clock);
   persistGame();
   buzz();
   renderPlayingTimeWatch();
@@ -815,11 +822,13 @@ function refreshTimer() {
  if (remaining === null && Number(clock.minutes) > 0) remaining = Number(clock.minutes) * 60000;
  const seconds = Math.ceil((remaining || 0) / 1000);
  document.querySelector('#timerTime').textContent = remaining === null ? '—' : Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
- document.querySelector('#timerSegment').textContent = 'Q' + (Math.floor(clock.segment / 2) + 1) + ' · Segment ' + (clock.segment % 2 + 1);
+ const label = document.querySelector('#timerSegment');
+ label.hidden = clock.segment === null;
+ label.textContent = label.hidden ? '' : segmentLabel(clock.segment);
  timer.classList.toggle('expired', clock.finished);
  timerStart.textContent = clock.end ? 'Pause' : clock.remaining && !clock.finished ? 'Resume' : 'Start';
  timerLength.disabled = Boolean(clock.end);
- document.querySelector('#timerNext').disabled = clock.segment === 7 || Boolean(clock.end);
+ document.querySelector('#timerNext').disabled = clock.segment === null || clock.segment === 7 || Boolean(clock.end);
  if (clock.finished) timerStatus.textContent = clock.segment === 7 ? 'Final segment complete.' : 'Time to rotate.';
 }
 function buzz() {
@@ -839,6 +848,7 @@ function buzz() {
 }
 timerLength.addEventListener('input', () => {
  const clock = timerForGame();
+ clock.completedSegments = completedClockSegments(clock);
  clock.minutes = timerLength.value;
  clock.remaining = null;
  clock.finished = false;
@@ -863,6 +873,8 @@ timerStart.addEventListener('click', () => {
    audio ||= new Audio();
    audio.resume().catch(() => {});
   }
+  clock.completedSegments = completedClockSegments(clock);
+  clock.segment ??= Math.min(clock.completedSegments,7);
   clock.end = Date.now() + (clock.remaining || duration * 60000);
   clock.finished = false;
  }
@@ -871,9 +883,10 @@ timerStart.addEventListener('click', () => {
  refreshTimer();
  renderPlayingTimeWatch();
 });
-function resetTimer(advance) {
+function prepareTimer(segment) {
  const clock = timerForGame();
- if (advance) clock.segment++;
+ clock.completedSegments = completedClockSegments(clock);
+ clock.segment = segment;
  clock.end = null;
  clock.remaining = null;
  clock.finished = false;
@@ -882,8 +895,8 @@ function resetTimer(advance) {
  refreshTimer();
  renderPlayingTimeWatch();
 }
-document.querySelector('#timerReset').addEventListener('click', () => resetTimer(false));
-document.querySelector('#timerNext').addEventListener('click', () => resetTimer(true));
+document.querySelector('#timerReset').addEventListener('click', () => prepareTimer(null));
+document.querySelector('#timerNext').addEventListener('click', () => prepareTimer(timerForGame().segment + 1));
 notifyButton.addEventListener('click', async () => {
  try {
   const permission = await Notification.requestPermission();
@@ -1182,7 +1195,7 @@ function renderGameHistory(game) {
  const recorded = scoreTotals(game);
  const complete = gameCompleted(game);
  const assigned = game.players.filter(player => player.present).reduce((sum,player) => sum + total(player),0);
- const periods = complete ? 8 : (game.timer?.segment || 0) + Number(Boolean(game.timer?.finished));
+ const periods = complete ? 8 : completedClockSegments(game.timer);
  historyMetrics(selected,[
   ['Game status',complete ? 'Completed' : periods || game.events?.length ? 'In progress' : 'Scheduled'],
   ['Score',complete && game.score ? game.score : game.events?.length ? recorded.us + '–' + recorded.them : game.score || '—'],
