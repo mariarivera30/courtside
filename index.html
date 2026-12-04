@@ -85,6 +85,22 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 .practice-player-card fieldset{padding:.35rem 0 0}
 #playerExercise{max-width:30rem}
 #timerSegment{display:block}
+#rotationAlerts:empty{margin:0}
+#rotationAlerts p{margin:.3rem 0;padding:.35rem .55rem;border-radius:.4rem}
+.rotation-total{font-weight:700;font-variant-numeric:tabular-nums}
+.rotation-total small{display:block;font-size:.68rem;line-height:1.15}
+.rotation-near{background:#fff3d6;color:#754300}
+.rotation-over{background:#fee9e7;color:#94251f}
+@media screen{
+ #rotationTable{--rotation-name-width:8rem;border-collapse:separate;border-spacing:0}
+ #rotationTable th,#rotationTable td{border-width:0 1px 1px 0}
+ #rotationTable thead tr:first-child th{border-top-width:1px}
+ #rotationTable .rotation-name{position:sticky;left:0;min-width:var(--rotation-name-width);width:var(--rotation-name-width);border-left-width:1px;z-index:1}
+ #rotationTable td.rotation-name{background:var(--paper)}
+ #rotationTable .rotation-name input{width:100%;min-width:0;font-size:1rem}
+ #rotationTable .rotation-total{position:sticky;left:var(--rotation-name-width);min-width:4.5rem;z-index:1}
+ #rotationTable td.rotation-total:not(.rotation-near):not(.rotation-over){background:var(--paper)}
+}
 .attendance-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .attendance-settings input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;margin-top:.2rem;padding:.4rem;border:1px solid #a6b4c3;border-radius:.45rem;background:white;color:var(--ink);font:inherit}
 #attendanceSummary{padding:.55rem .65rem;margin:.8rem 0 .25rem;border-radius:.5rem;background:#edf3fa;color:var(--accent);font-weight:650}
@@ -176,7 +192,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <h3>Equal playing time</h3>
 <p class="small no-print">Mark who’s available, then generate or adjust the rotation.</p>
 <div class="game-actions"><button type="button" id="generate">Generate rotation</button><button type="button" id="clearRotation">Clear rotation</button><button type="button" id="undoRotation" hidden>Undo clear</button></div>
-<p id="rotationTarget" class="small"></p><p id="rotationCheck" class="small" aria-live="polite"></p>
+<p id="rotationTarget" class="small"></p><div id="rotationAlerts" class="small no-print" role="status"></div><p id="rotationCheck" class="small" aria-live="polite"></p>
 <div class="tablewrap"><table id="rotationTable"></table></div>
 </div>
 <div class="game-mode" id="game-score" hidden><h3>Live scoring</h3>
@@ -528,11 +544,13 @@ function renderRotation() {
  const extra = available ? 40 % available : 0;
  target.textContent = available < 5
   ? 'At least five available players are needed for a full rotation.'
-  : available + ' available · ' + (extra ? extra + ' play ' + (base + 1) + ' segments and ' + (available - extra) + ' play ' + base : 'everyone plays ' + base + ' segments') + '.';
+  : available + ' available · Max ' + Math.ceil(40 / available) + ' segments per player. ' +
+    (extra ? extra + ' play ' + (base + 1) + ' and ' + (available - extra) + ' play ' + base : 'Everyone plays ' + base) + '.';
  document.querySelector('#generate').disabled = available < 5;
- rotationTable.innerHTML = '<thead><tr><th rowspan="2">Player</th><th rowspan="2">#</th><th rowspan="2" class="no-print">Available</th>' +
+ rotationTable.innerHTML = '<thead><tr><th rowspan="2" class="rotation-name" scope="col">Player</th>' +
+  '<th rowspan="2" class="rotation-total" scope="col">Total</th><th rowspan="2" scope="col">#</th><th rowspan="2" class="no-print" scope="col">Available</th>' +
   [1,2,3,4].map(q => '<th colspan="2" scope="colgroup">Q' + q + '</th>').join('') +
-  '<th rowspan="2">Total</th></tr><tr>' + Array(4).fill('<th scope="col">1st</th><th scope="col">2nd</th>').join('') + '</tr></thead>';
+  '</tr><tr>' + Array(4).fill('<th scope="col">1st</th><th scope="col">2nd</th>').join('') + '</tr></thead>';
  const body = rotationTable.createTBody();
  players.forEach((player, index) => {
   const row = body.insertRow();
@@ -542,8 +560,9 @@ function renderRotation() {
   name.value = player.name || (data[(index + 1) + '-name'] ?? '');
   name.placeholder = 'Player ' + (index + 1);
   name.setAttribute('aria-label', 'Game player ' + (index + 1) + ' name');
-  name.addEventListener('input', () => { player.name = name.value; persistGame(); renderScore(); renderPlayingTimeWatch(); });
-  addCell(row, name);
+  name.addEventListener('input', () => { player.name = name.value; persistGame(); renderScore(); updateCounts(); });
+  addCell(row, name, 'rotation-name');
+  addCell(row, '', 'rotation-total');
   const jersey = document.createElement('input');
   jersey.type = 'text';
   jersey.inputMode = 'numeric';
@@ -573,21 +592,49 @@ function renderRotation() {
     const playing = player.segments[segment];
     button.textContent = playing ? '✓' : '·';
     button.setAttribute('aria-pressed', String(playing));
-    row.lastElementChild.textContent = total(player);
     persistGame();
     updateCounts();
    });
    addCell(row, button);
   });
-  addCell(row, player.present ? String(total(player)) : '—');
  });
  const totals = rotationTable.createTFoot().insertRow();
- addCell(totals, 'On court');
+ addCell(totals, 'On court', 'rotation-name');
+ addCell(totals, '', 'rotation-total');
  addCell(totals, '');
  addCell(totals, '', 'no-print');
  for (let segment = 0; segment < 8; segment++) addCell(totals, '');
- addCell(totals, '');
  updateCounts();
+}
+function updateRotationAlerts(limit) {
+ const over = {label:'Over limit', style:'rotation-over', names:[]};
+ const at = {label:'At limit', style:'rotation-near', names:[]};
+ const near = {label:'1 left', style:'rotation-near', names:[]};
+ currentGame.players.forEach((player,index) => {
+  const cell = rotationTable.tBodies[0].rows[index].cells[1];
+  const assigned = total(player);
+  const remaining = limit === null ? Infinity : limit - assigned;
+  const warning = remaining < 0 ? over : remaining === 0 ? at : remaining === 1 ? near : null;
+  cell.className = 'rotation-total';
+  cell.textContent = player.present ? String(assigned) : '—';
+  if (!player.present || !warning) return;
+  cell.classList.add(warning.style);
+  const badge = document.createElement('small');
+  badge.className = 'no-print';
+  badge.textContent = remaining < 0 ? 'Over by ' + -remaining : warning.label;
+  cell.append(badge);
+  warning.names.push(playerName(index));
+ });
+ const alerts = document.querySelector('#rotationAlerts');
+ const messages = [over, at, near].filter(warning => warning.names.length).map(warning => {
+  const message = document.createElement('p');
+  message.className = warning.style;
+  message.textContent = warning.label + ' · ' + warning.names.join(', ');
+  return message;
+ });
+ if (alerts.textContent !== messages.map(message => message.textContent).join('')) {
+  alerts.replaceChildren(...messages);
+ }
 }
 function updateCounts() {
  const counts = rotationTable.tFoot.rows[0].cells;
@@ -596,12 +643,13 @@ function updateCounts() {
  for (let segment = 0; segment < 8; segment++) {
   const count = available.filter(player => player.segments[segment]).length;
   if (count !== 5) unevenSegments.push(segment + 1);
-  counts[segment + 3].textContent = count + '/5';
-  counts[segment + 3].classList.toggle('count-warning', count !== 5);
+  counts[segment + 4].textContent = count + '/5';
+  counts[segment + 4].classList.toggle('count-warning', count !== 5);
  }
  const check = document.querySelector('#rotationCheck');
  const low = Math.floor(40 / available.length);
  const high = Math.ceil(40 / available.length);
+ updateRotationAlerts(available.length >= 5 ? high : null);
  const outside = available.some(player => total(player) < low || total(player) > high);
  const anyAssigned = available.some(player => total(player));
  document.querySelector('#clearRotation').disabled = !currentGame.players.some(player => total(player));
