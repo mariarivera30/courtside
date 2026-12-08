@@ -130,7 +130,7 @@ input[type=text],textarea,select{border-color:#a6b4c3}
  <button type="button" data-view="library" aria-pressed="false">Drills</button>
  <a class="home-practice-link" href="./at-home.html">At home</a>
 </nav>
-<section class="panel" id="library" hidden><h2>Drill library</h2><p class="small">24 beginner-friendly drills. Search, favorite or add to a practice draft.</p><div class="no-print"><label>Search drills<input id="libSearch" type="text" placeholder="Search by name or skill"></label><label>Category<select id="libFilter"></select></label><button id="libPrint">Print library</button><button id="libCustom">New custom drill</button></div><p id="libStatus" role="status" class="small"></p><div id="libList"></div></section>
+<section class="panel" id="library" hidden><h2>Drill library</h2><p class="small">24 beginner-friendly drills with demo videos. Search, favorite or add to a practice draft.</p><div class="no-print"><label>Search drills<input id="libSearch" type="text" placeholder="Search by name or skill"></label><label>Category<select id="libFilter"></select></label><button id="libPrint">Print library</button><button id="libCustom">New custom drill</button></div><p id="libStatus" role="status" class="small"></p><div id="libList"></div></section>
 <section class="panel" id="timeline"><h2 id="planHeading">60-minute practice plan</h2>
 <div class="game-actions no-print practice-primary-actions">
 <button type="button" id="quickCreatePractice">New practice</button>
@@ -337,6 +337,43 @@ function englishPracticeCue(cue = '') {
 function englishPracticeStep([time, title, setup, cue, watch]) {
  return [time, title, setup, englishPracticeCue(cue), watch];
 }
+const drillVideos = new Map([
+ ["Pac-Man", ["Pac-Man line-tag demo","https://www.youtube.com/watch?v=TBmM7vajNkE"]],
+ ["Ball Handling Challenge", ["Low dribble technique demo","https://www.youtube.com/watch?v=qBkS0tWQe4o"]],
+ ["Zigzag Dribbling", ["Zigzag cone dribbling demo","https://www.youtube.com/watch?v=1Sp_dQorGvA"]],
+ ["Knock Down the Cones", ["Up or Down game variation","https://jr.nba.com/video/up-or-down-game/"]],
+ ["Dribble Tag", ["Dribble freeze tag variation","https://jr.nba.com/video/dribble-freeze-tag/"]],
+ ["Tails", ["Tail Tag demo","https://www.youtube.com/watch?v=NQYamdDhrww"]],
+ ["Partner Passing", ["Bounce pass technique demo","https://www.youtube.com/watch?v=5iolK1sWXl4"]],
+ ["The Floor Is Lava", ["Pivot and pass technique demo","https://www.youtube.com/watch?v=jgqdv9ySjYM"]],
+ ["Red Light, Green Light", ["Red Light, Green Light demo","https://jr.nba.com/video/red-light-green-light/"]],
+ ["Basic Shooting", ["Close-range form shooting demo","https://jr.nba.com/video/1-step-form-shooting/"]],
+ ["Layup Footwork", ["Layup fundamentals demo","https://www.youtube.com/watch?v=3noGvqHdoRE"]],
+ ["Home Run", ["Home Run game variation","https://www.youtube.com/watch?v=yT7O0I5CnLQ"]],
+ ["Two vs. One", ["Jr. NBA two-on-one variation","https://www.youtube.com/watch?v=OE__BHUC8pw"]],
+ ["Mini Scrimmage", ["Jr. NBA 3-on-3 no-dribble variation","https://www.youtube.com/watch?v=AqstP4D2HZA"]],
+ ["Sharks and Minnows", ["Sharks and Minnows demo","https://jr.nba.com/video/sharks-and-minnows/"]],
+ ["Simon Says Basketball", ["Simon Says warm-up variation","https://www.youtube.com/watch?v=ldm6BMcYht0"]],
+ ["Dribble Freeze Dance", ["Dribble and stop technique demo","https://jr.nba.com/video/red-light-green-light/"]],
+ ["Clean Your Backyard", ["Bounce pass technique demo","https://www.youtube.com/watch?v=5iolK1sWXl4"]],
+ ["Basketball Tic-Tac-Toe", ["Dribbling Tic-Tac-Toe demo","https://www.youtube.com/watch?v=VrS4xQXtEag"]],
+ ["Around the World", ["Around the World shooting demo","https://jr.nba.com/video/around-the-world/"]],
+ ["Mirror Defense", ["Defensive mirror demo","https://jr.nba.com/video/the-defensive-mirror-drill/"]],
+ ["Treasure Hunt", ["Space Treasure game variation","https://www.youtube.com/watch?v=zkGj5YlVBDs"]],
+ ["Passing Gates", ["Passing Gates demo","https://www.youtube.com/watch?v=iY86IZYvhiU"]],
+ ["Knockout", ["Knockout game variation","https://jr.nba.com/video/knockout/"]]
+]);
+function drillVideoLink([label, url]) {
+ const link = document.createElement('a');
+ link.href = url;
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.textContent = label;
+ const paragraph = document.createElement('p');
+ paragraph.className = 'no-print';
+ paragraph.append(link);
+ return paragraph;
+}
 function renderPractice() {
  const steps = selectedPractice?.steps || drills;
  practiceSelect.replaceChildren(...practicePlans().map(plan => new Option(plan.title,plan.id)), new Option('First practice',''));
@@ -369,19 +406,10 @@ function renderPractice() {
    p.append(bold, value);
    row.querySelector('details').append(p);
   }
-  if (selectedPractice === firstPracticeWithVideos) {
-   for (const [label, url] of firstPracticeWithVideos.videos[index] || []) {
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = label;
-    const paragraph = document.createElement('p');
-    paragraph.className = 'no-print';
-    paragraph.append(link);
-    row.querySelector('details').append(paragraph);
-   }
-  }
+  const libraryVideo = drillVideos.get(title);
+  const practiceVideos = selectedPractice === firstPracticeWithVideos ? firstPracticeWithVideos.videos[index] : null;
+  const videoLinks = practiceVideos || (libraryVideo ? [libraryVideo] : []);
+  row.querySelector('details').append(...videoLinks.map(drillVideoLink));
   const check = row.querySelector('input');
   const key = sessionKey('drill-' + index);
   check.setAttribute('aria-label', 'Mark ' + title + ' complete');
@@ -1679,7 +1707,7 @@ const libAll=()=>[...libraryBase,...(Array.isArray(data.customDrills)?data.custo
 const libFav=()=>Array.isArray(data.drillFavorites)?data.drillFavorites:[];
 function libOptions(){const old=libFilter.value;libFilter.replaceChildren(...['All','Favorites',...new Set(libAll().map(d=>d[1]))].map(x=>new Option(x,x)));if([...libFilter.options].some(o=>o.value===old))libFilter.value=old;}
 function libAdd(d){document.querySelector('[data-view=review]').click();if(editor.hidden)openPracticeEditor(null);const card=document.createElement('fieldset');card.className='practice-block';const header=document.createElement('div');header.className='block-fields';draftField(header,'Activity','activity',d[0]);draftField(header,'Minutes','minutes',d[2]);card.append(header);draftField(card,'How to run it','setup',d[3]+'. '+d[4],'textarea');draftField(card,'What to say','cue',d[5]);draftField(card,'What to look for','watch',d[6]);const remove=document.createElement('button');remove.type='button';remove.textContent='Remove added drill';remove.onclick=()=>{card.remove();updateDraftTotal();};card.append(remove);draftRoot.append(card);updateDraftTotal();card.scrollIntoView({block:'center'});}
-function libRender(){libList.replaceChildren();const q=libSearch.value.toLowerCase();for(const d of libAll()){if(!d.join(' ').toLowerCase().includes(q)||!(libFilter.value==='All'||libFilter.value===d[1]||libFilter.value==='Favorites'&&libFav().includes(d[0])))continue;const card=document.createElement('details');card.className='lib-card';const summary=document.createElement('summary');summary.textContent=d[0]+' · '+d[2]+' min';card.append(summary);for(const [label,value] of [['Skill',d[1]],['Equipment',d[3]],['Setup and instructions',d[4]],['Coaching cues',d[5]],['Progression',d[6]]]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));card.append(p);}const actions=document.createElement('div');actions.className='no-print';const f=document.createElement('button');f.textContent=libFav().includes(d[0])?'★ Favorite':'☆ Favorite';f.onclick=()=>{save('drillFavorites',libFav().includes(d[0])?libFav().filter(x=>x!==d[0]):[...libFav(),d[0]]);libRender();};const a=document.createElement('button');a.textContent='Add to practice draft';a.onclick=()=>libAdd(d);actions.append(f,a);card.append(actions);libList.append(card);}document.querySelector('#libStatus').textContent=libList.children.length+' drills';}
+function libRender(){libList.replaceChildren();const q=libSearch.value.toLowerCase();for(const d of libAll()){if(!d.join(' ').toLowerCase().includes(q)||!(libFilter.value==='All'||libFilter.value===d[1]||libFilter.value==='Favorites'&&libFav().includes(d[0])))continue;const card=document.createElement('details');card.className='lib-card';const summary=document.createElement('summary');summary.textContent=d[0]+' · '+d[2]+' min';card.append(summary);for(const [label,value] of [['Skill',d[1]],['Equipment',d[3]],['Setup and instructions',d[4]],['Coaching cues',d[5]],['Progression',d[6]]]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));card.append(p);}const video=drillVideos.get(d[0]);if(video)card.append(drillVideoLink(video));const actions=document.createElement('div');actions.className='no-print';const f=document.createElement('button');f.textContent=libFav().includes(d[0])?'★ Favorite':'☆ Favorite';f.onclick=()=>{save('drillFavorites',libFav().includes(d[0])?libFav().filter(x=>x!==d[0]):[...libFav(),d[0]]);libRender();};const a=document.createElement('button');a.textContent='Add to practice draft';a.onclick=()=>libAdd(d);actions.append(f,a);card.append(actions);libList.append(card);}document.querySelector('#libStatus').textContent=libList.children.length+' drills';}
 libOptions();libRender();libSearch.addEventListener('input',libRender);libFilter.addEventListener('change',libRender);
 document.querySelector('#libPrint').onclick=()=>{document.body.classList.add('print-library');window.print();};window.addEventListener('afterprint',()=>document.body.classList.remove('print-library'));
 document.querySelector('#libCustom').onclick=()=>{const name=prompt('Drill name');if(!name||libAll().some(d=>d[0]===name.trim()))return;const category=prompt('Skill category','Dribbling');if(!category)return;const minutes=Number(prompt('Minutes','5'));if(!Number.isInteger(minutes)||minutes<1||minutes>60)return;const equipment=prompt('Equipment','Balls and cones');if(equipment===null)return;const instructions=prompt('Setup and instructions');if(!instructions)return;const cue=prompt('Coaching cues','Eyes up');if(cue===null)return;const progression=prompt('Progression','Repeat with more control');if(progression===null)return;save('customDrills',[...(data.customDrills||[]),[name.trim(),category.trim(),minutes,equipment,instructions,cue,progression]]);libOptions();libRender();};
