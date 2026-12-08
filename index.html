@@ -256,6 +256,64 @@ const drills = [
  ['48–57','3-on-3 with one cue','Continue the same rotation. Choose one cue based on what you saw and watch the next few possessions.','“Spread out.” Or “Pass and move.”','Does the cue help? Does the behavior continue without a reminder?'],
  ['57–60','Huddle and home challenge','Praise one specific action. Offer three rounds of 20 seconds of dribbling per hand as an optional home challenge.','','Ask which hand felt easier.']
 ];
+const firstPracticeWithVideos = {
+ id: 'first-practice-with-videos',
+ title: 'First practice · with videos',
+ focus: 'Dribble under control, stop and pivot, and pass to an open teammate.',
+ steps: [
+  ["0–4","Welcome and freeze signal","Learn names and practice stopping on one clap.","“Freeze. Hold your ball and look at me.”","Who responds right away and who benefits from a demonstration?"],
+  ["4–9","Pac-Man","Play walking tag on the court lines without balls. Choose one tagger, switch every 30 seconds, and let tagged players rejoin right away.","“Eyes up. Stay on the lines.”","Can they change direction and watch where they’re going?"],
+  ["9–17","Ball Handling Challenge → Zigzag Dribbling","Start in place with right-hand, left-hand and low dribbles. Set up two short lanes with four cones each. Walk through once, then try switching hands at one cone.","“Slow at the cone. Keep the ball close.”","Can she stay in control while moving? Which hand needs more practice?"],
+  ["17–25","Stop, Pivot → The Floor Is Lava","Show a two-foot stop and how to turn with one foot planted. Then put players in groups of three and four on cone islands. Catch, pivot toward a teammate, and pass. The video shows the footwork for this game.","“Keep one foot planted. Turn and show your hands.”","Can she stop balanced and turn without lifting or sliding her pivot foot?"],
+  ["25–28","Water break","Set up the close shooting spots while the players drink.","",""],
+  ["28–36","Close-range shooting","Start one step from the hoop. Shoot, rebound and rotate. With one hoop, have Jaime lead a short passing station and switch groups halfway.","“Balance. Look at the rim. Finish high.”","Can she stay balanced and reach the rim from close range?"],
+  ["36–43","Two vs. One","Use two small spaces. In each, two attackers try to make three clean passes against a walking defender. In a group of four, swap in the extra player after each turn. Rotate roles after three passes or a turnover. The video shows another way to play two against one.","“After you pass, move where she can see you.”","Can she move into a clear passing lane and catch under pressure?"],
+  ["43–57","3-on-3 scrimmage","Run seven two-minute rounds using the participation chart below. One player rests each round and starts the next with the ball. Give the first possession to the last player in the rest order. The video shows a no-dribble variation for practicing spacing.","“Spread out. Show your hands.”","Who gets touches on her own? Who needs help getting involved?"],
+  ["57–60","Team huddle","Call out two specific efforts you saw, then finish with a team cheer.","",""]
+ ],
+ videos: {
+   "1": [
+     [
+       "Pac-Man line-tag demo",
+       "https://www.youtube.com/watch?v=TBmM7vajNkE"
+     ]
+   ],
+   "2": [
+     [
+       "Stationary dribbling demo",
+       "https://www.youtube.com/watch?v=qBkS0tWQe4o"
+     ],
+     [
+       "Zigzag cone dribbling demo",
+       "https://www.youtube.com/watch?v=1Sp_dQorGvA"
+     ]
+   ],
+   "3": [
+     [
+       "Jump stop, pivot and pass demo",
+       "https://www.youtube.com/watch?v=jgqdv9ySjYM"
+     ]
+   ],
+   "5": [
+     [
+       "Close-range form shooting demo",
+       "https://jr.nba.com/video/1-step-form-shooting/"
+     ]
+   ],
+   "6": [
+     [
+       "Jr. NBA two-on-one variation",
+       "https://www.youtube.com/watch?v=OE__BHUC8pw"
+     ]
+   ],
+   "7": [
+     [
+       "Jr. NBA 3-on-3 spacing variation",
+       "https://www.youtube.com/watch?v=AqstP4D2HZA"
+     ]
+   ]
+ }
+};
 const storageKey = 'courtside-first-practice-v1';
 const saveState = document.querySelector('#saveState');
 let data = {};
@@ -268,7 +326,9 @@ function save(key, value) {
 }
 const practices = Array.isArray(data.practices) ? data.practices : [];
 const practiceSelect = document.querySelector('#practiceSelect');
-let selectedPractice = practices.find(plan => plan.id === data.selectedPractice) || null;
+const practicePlans = () => [firstPracticeWithVideos, ...practices];
+const linkedPractice = new URLSearchParams(location.search).get('practice') === firstPracticeWithVideos.id;
+let selectedPractice = linkedPractice ? firstPracticeWithVideos : practicePlans().find(plan => plan.id === data.selectedPractice) || null;
 const sessionKey = key => selectedPractice ? 'practice-' + selectedPractice.id + '-' + key : key;
 function englishPracticeCue(cue = '') {
  // Earlier Courtside exports separated an English cue and its Spanish translation with a middle dot.
@@ -279,13 +339,13 @@ function englishPracticeStep([time, title, setup, cue, watch]) {
 }
 function renderPractice() {
  const steps = selectedPractice?.steps || drills;
- practiceSelect.replaceChildren(new Option('First practice',''), ...practices.map(plan => new Option(plan.title,plan.id)));
+ practiceSelect.replaceChildren(...practicePlans().map(plan => new Option(plan.title,plan.id)), new Option('First practice',''));
  practiceSelect.value = selectedPractice?.id || '';
  document.querySelector('#planHeading').textContent = selectedPractice?.title || '60-minute practice plan';
  const focus = document.querySelector('#practiceFocus');
  focus.hidden = !selectedPractice?.focus;
  focus.textContent = selectedPractice?.focus ? 'Team priority · ' + selectedPractice.focus : '';
- document.querySelector('#editPractice').hidden = !selectedPractice;
+ document.querySelector('#editPractice').hidden = !selectedPractice || selectedPractice === firstPracticeWithVideos;
  updatePracticeFields();
  updateCompletionButtons();
  const list = document.querySelector('#drills');
@@ -308,6 +368,19 @@ function renderPractice() {
    bold.textContent = label + ' ';
    p.append(bold, value);
    row.querySelector('details').append(p);
+  }
+  if (selectedPractice === firstPracticeWithVideos) {
+   for (const [label, url] of firstPracticeWithVideos.videos[index] || []) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    const paragraph = document.createElement('p');
+    paragraph.className = 'no-print';
+    paragraph.append(link);
+    row.querySelector('details').append(paragraph);
+   }
   }
   const check = row.querySelector('input');
   const key = sessionKey('drill-' + index);
@@ -1147,7 +1220,7 @@ document.querySelector('#importPractice').addEventListener('change', async event
 });
 practiceSelect.addEventListener('change', () => {
  importNotice.hidden = true;
- selectPractice(practices.find(plan => plan.id === practiceSelect.value) || null);
+ selectPractice(practicePlans().find(plan => plan.id === practiceSelect.value) || null);
 });
 function renderParticipation() {
  const rounds = document.querySelector('#participationRounds');
@@ -1167,7 +1240,8 @@ function renderParticipation() {
   const row = rounds.insertRow();
   addCell(row, String(index + 1));
   addCell(row, name);
-  addCell(row, names[(index + 1) % names.length]);
+  const starterOffset = selectedPractice === firstPracticeWithVideos ? names.length - 1 : 1;
+  addCell(row, names[(index + starterOffset) % names.length]);
   addCell(row, checkbox(sessionKey('round-' + index), 'Round ' + (index + 1) + ' complete'));
   const label = document.createElement('label');
   label.append(checkbox(sessionKey('touch-' + index), name + ' touched the ball'), name);
@@ -1360,7 +1434,7 @@ function renderHistoryReport() {
   const game = gameList.find(game => game.id === historyRecord.value);
   if (game) renderGameHistory(game);
   else historyText(historyReport,'Add a game under Game rotations or restore a Courtside backup.');
- } else renderPracticeHistory(practices.find(plan => plan.id === historyRecord.value) || null);
+ } else renderPracticeHistory(practicePlans().find(plan => plan.id === historyRecord.value) || null);
 }
 function renderHistory() {
  if (historyType.value === 'games') {
@@ -1369,7 +1443,7 @@ function renderHistory() {
     .filter(Boolean).join(' · '),game.id)));
   historyRecord.value = currentGame?.id || historyRecord.options[0]?.value || '';
  } else {
-  historyRecord.replaceChildren(new Option('First practice',''),...practices.map(plan => new Option(plan.title,plan.id)));
+  historyRecord.replaceChildren(new Option('First practice',''),...practicePlans().map(plan => new Option(plan.title,plan.id)));
   historyRecord.value = selectedPractice?.id || '';
  }
  renderHistoryReport();
