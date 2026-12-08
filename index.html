@@ -145,8 +145,8 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 </div>
 <label class="no-print">Saved practices <select id="practiceSelect"></select></label><p class="small" id="practiceImportNotice" role="status" hidden></p><p class="small" id="practiceFocus" hidden></p><p class="small" id="progress"></p><div id="drills"></div><div class="game-actions no-print"><button type="button" id="practiceComplete">Mark practice complete</button><button type="button" id="print">Print coaching sheet</button></div>
 <details class="score-area" id="participation"><summary>3-on-3 rotation and touches</summary>
-<p>With seven players, run seven 2-minute rounds. Each player sits once, plays 12 minutes, and starts one round with the ball.</p>
-<div class="tablewrap"><table aria-label="Practice participation rotation"><thead><tr><th scope="col">Round</th><th scope="col">Rests</th><th scope="col">Starts with the ball</th><th scope="col">Done</th></tr></thead><tbody id="participationRounds"></tbody></table></div>
+<p id="participationInstructions">With seven players, run seven 2-minute rounds. Each player sits once, plays 12 minutes, and starts one round with the ball.</p>
+<div class="tablewrap"><table aria-label="Practice participation rotation"><thead><tr><th scope="col">Round</th><th scope="col" id="participationRole">Rests</th><th scope="col">Starts with the ball</th><th scope="col">Done</th></tr></thead><tbody id="participationRounds"></tbody></table></div>
 <p class="small">Mark each player when she gets a touch during play. If someone hasn’t touched the ball yet, start the next possession with her.</p>
 <div id="participationTouches" class="touches"></div></details></section>
 <section class="panel" id="tracker" hidden><h2>Player notes</h2><p id="playerPracticeContext" class="small"></p>
@@ -247,7 +247,7 @@ const firstPracticeWithVideos = {
   ["25–28","Water break","Set up the close shooting spots while the players drink.","",""],
   ["28–36","Close-range shooting","Start one step from the hoop. Shoot, rebound and rotate. With one hoop, have Jaime lead a short passing station and switch groups halfway.","“Balance. Look at the rim. Finish high.”","Can she stay balanced and reach the rim from close range?"],
   ["36–43","Two vs. One","Use two small spaces. In each, two attackers try to make three clean passes against a walking defender. In a group of four, swap in the extra player after each turn. Rotate roles after three passes or a turnover. The video shows another way to play two against one.","“After you pass, move where she can see you.”","Can she move into a clear passing lane and catch under pressure?"],
-  ["43–57","3-on-3 scrimmage","Run seven two-minute rounds using the participation chart below. One player rests each round and starts the next with the ball. Give the first possession to the last player in the rest order. The video shows a no-dribble variation for practicing spacing.","“Spread out. Show your hands.”","Who gets touches on her own? Who needs help getting involved?"],
+  ["43–57","4-on-3 scrimmage","Use one basket. Four players attack and three defend. Start each possession at the top, make two passes before shooting, and reset with the same groups after a shot or turnover. Use the chart to rotate every two minutes. The video shows a passing-only variation.","“Spread out. Find the open player.”","Can they spot the open teammate and move into space after passing?"],
   ["57–60","Team huddle","Call out two specific efforts you saw, then finish with a team cheer.","",""]
  ],
  videos: {
@@ -287,8 +287,8 @@ const firstPracticeWithVideos = {
    ],
    "7": [
      [
-       "Jr. NBA 3-on-3 spacing variation",
-       "https://www.youtube.com/watch?v=AqstP4D2HZA"
+       "4-on-3 passing variation",
+       "https://www.hoopcoach.org/4-on-3-passing-drill/"
      ]
    ]
  }
@@ -1057,6 +1057,12 @@ practiceSelect.addEventListener('change', () => {
 function renderParticipation() {
  const rounds = document.querySelector('#participationRounds');
  const touches = document.querySelector('#participationTouches');
+ const fourOnThree = selectedPractice === firstPracticeWithVideos;
+ document.querySelector('#participation summary').textContent = fourOnThree ? '4-on-3 rotation and touches' : '3-on-3 rotation and touches';
+ document.querySelector('#participationRole').textContent = fourOnThree ? 'Defense (everyone else attacks)' : 'Rests';
+ document.querySelector('#participationInstructions').textContent = fourOnThree
+  ? 'Run seven 2-minute rounds. Each player attacks four rounds, defends three, and starts one round with the ball.'
+  : 'With seven players, run seven 2-minute rounds. Each player sits once, plays 12 minutes, and starts one round with the ball.';
  const names = Array.from({length:7}, (_,i) => data[(i + 1) + '-name'] || 'Player ' + (i + 1));
  rounds.replaceChildren();
  touches.replaceChildren();
@@ -1071,9 +1077,9 @@ function renderParticipation() {
  names.forEach((name,index) => {
   const row = rounds.insertRow();
   addCell(row, String(index + 1));
-  addCell(row, name);
-  const starterOffset = selectedPractice === firstPracticeWithVideos ? names.length - 1 : 1;
-  addCell(row, names[(index + starterOffset) % names.length]);
+  const nameAt = offset => names[(index + offset) % names.length];
+  addCell(row, fourOnThree ? [0,1,2].map(nameAt).join(', ') : name);
+  addCell(row, nameAt(fourOnThree ? 3 : 1));
   addCell(row, checkbox(sessionKey('round-' + index), 'Round ' + (index + 1) + ' complete'));
   const label = document.createElement('label');
   label.append(checkbox(sessionKey('touch-' + index), name + ' touched the ball'), name);
