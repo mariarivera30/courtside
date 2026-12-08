@@ -18,7 +18,7 @@ nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}button,input,select,text
 
 .gamebar{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap;margin-bottom:1rem}.gamebar label{flex:1 1 14rem}.gamebar select{margin-bottom:0}.gamefields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.5rem}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.35rem;border:1px solid var(--line);text-align:center}th{background:#eaf3ee;font-size:.875rem}th:first-child{text-align:left}td input[type=text]{margin:0;min-width:6rem}td input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--accent)}.segment{min-width:44px;padding:.3rem}.segment[aria-pressed=true]{background:#236052}.game-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}.count-warning{color:#963a19;font-weight:700}
 @media print{body.print-game header,body.print-game #timeline,body.print-game #tracker,.gamebar,.game-actions,.no-print{display:none!important}body:not(.print-game) #games{display:none!important}.tablewrap{overflow:visible}td,th{padding:.18rem;border-color:#606060}input[type=text]{border:0!important;padding:0!important;min-width:0!important}.segment{min-width:0;min-height:0;padding:0;border:0;color:black!important;background:white!important}tr.absent{display:none}.gamefields{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}.scoreboard div{background:#183e36;color:white;padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}.scoreboard strong{display:block;font-size:2rem}.point-controls{display:flex;gap:.4rem;flex-wrap:wrap}.point-controls button{min-width:49px}.score-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.65rem}.score-log{font-size:.875rem;color:var(--muted)}.score-area{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}.point-total{font-weight:700}@media print{.scoreboard div{color:black;background:white;border:1px solid #777}.score-area{break-inside:avoid}.point-controls,.score-controls{display:none!important}}.timer-panel{background:#edf5f0;border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.timer-panel strong{font:700 clamp(2rem,6vw,3rem)/1.1 system-ui;font-variant-numeric:tabular-nums}.timer-settings{display:flex;gap:.65rem;align-items:end;flex-wrap:wrap}.timer-settings input{width:7rem}.timer-panel.expired{background:#fff0df;border-color:#b76422}.timer-panel p{margin:.4rem 0}.timer-actions{margin-bottom:.3rem}.practice-block{margin:.75rem 0}.practice-block .block-fields{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.65rem}.practice-block .block-fields input{margin-bottom:.4rem}.practice-block textarea{min-height:4.5rem}.touches{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.4rem}.touches label{display:flex;align-items:center;gap:.4rem;min-height:38px;border:1px solid var(--line);padding:.35rem .55rem;border-radius:.4rem}.touches input,#participation input{accent-color:var(--accent)}@media print{#participation{break-inside:avoid}}.watch-panel{border:1px solid var(--line);border-radius:.75rem;padding:.8rem;margin:1rem 0}.watch-panel h3,.timer-panel h3{margin:.15rem 0 .5rem}.watch-list{margin:.65rem 0;padding:0;list-style:none}.watch-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .7rem;padding:.45rem .2rem;border-top:1px solid var(--line);overflow-wrap:anywhere}.watch-list small{display:block;color:var(--muted)}.watch-status{font-size:.875rem;font-weight:700;align-self:center;text-align:right}.watch-status.warn{color:#8b390b}.watch-status.over{color:#9b201d}.season-schedule{border:1px solid var(--line);padding:.75rem;border-radius:.7rem;margin-bottom:1rem}.season-schedule summary{font-weight:700}.season-schedule ul{list-style:none;padding:0;margin:.45rem 0 0}.season-schedule li{border-top:1px solid var(--line);padding:.25rem 0}.season-schedule button{width:100%;text-align:left;border:0}.season-schedule button small{display:block;color:var(--muted)}.season-schedule button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}.scoreboard div{background:#183e36;color:white;padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}.scoreboard strong{display:block;font-size:2rem}.point-controls{display:flex;gap:.4rem;flex-wrap:wrap}.point-controls button{min-width:49px}.score-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.65rem}.score-log{font-size:.875rem;color:var(--muted)}.score-area{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}.point-total{font-weight:700}@media print{.scoreboard div{color:black;background:white;border:1px solid #777}.score-area{break-inside:avoid}.point-controls,.score-controls{display:none!important}}.practice-block{margin:.75rem 0}.practice-block .block-fields{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.65rem}.practice-block .block-fields input{margin-bottom:.4rem}.practice-block textarea{min-height:4.5rem}.touches{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.4rem}.touches label{display:flex;align-items:center;gap:.4rem;min-height:38px;border:1px solid var(--line);padding:.35rem .55rem;border-radius:.4rem}.touches input,#participation input{accent-color:var(--accent)}@media print{#participation{break-inside:avoid}}.season-schedule{border:1px solid var(--line);padding:.75rem;border-radius:.7rem;margin-bottom:1rem}.season-schedule summary{font-weight:700}.season-schedule ul{list-style:none;padding:0;margin:.45rem 0 0}.season-schedule li{border-top:1px solid var(--line);padding:.25rem 0}.season-schedule button{width:100%;text-align:left;border:0}.season-schedule button small{display:block;color:var(--muted)}.season-schedule button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .players{gap:.3rem;grid-template-columns:1fr}.player-card{background:#f7faf8;border:1px solid var(--line);border-radius:.6rem;min-width:0}.player-card summary{padding:.45rem .65rem;min-height:38px;font-weight:700}.player-card summary span{min-width:0;color:inherit;overflow-wrap:anywhere}.player-card fieldset{border:0;padding:.3rem .65rem .65rem}.scorer-picks{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}.scorer-picks button{font-size:.875rem;min-height:38px;padding:.35rem .6rem}@media print{.players{grid-template-columns:repeat(2,1fr)}.player-card{break-inside:avoid}}.backup-panel{margin-top:1rem}.backup-panel summary{font-weight:700}.history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}.history-section{margin-top:1.4rem}.history-section h3{margin:0 0 .5rem}.history-section td{text-align:left;vertical-align:top;overflow-wrap:anywhere}.history-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.75rem 0}.history-metrics div{background:#edf5f0;padding:.5rem .65rem;border-radius:.5rem}.history-metrics strong{display:block;font-size:1.2rem}.history-section ul{padding-left:1.2rem}.history-section li{margin:.35rem 0}.practice-import{border:1px solid var(--line);border-radius:.65rem;padding:.65rem .8rem;margin:.8rem 0}.practice-import summary{font-weight:700}.vocab-group{margin-top:1rem}.vocab-group h3{margin:.4rem 0}.vocab-table th,.vocab-table td{text-align:left;vertical-align:top}.vocab-table td:nth-child(2){font-weight:650}.vocab-table td{padding:.5rem .55rem}@media(max-width:520px){.vocab-table td,.vocab-table th{padding:.4rem .3rem;font-size:.875rem}}.backup-list{list-style:none;padding:0}.backup-list li{display:flex;gap:.35rem .65rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:.4rem 0}.backup-list time{flex:1 1 11rem}.backup-list button{min-height:38px;padding:.35rem .6rem}.practice-primary-actions #quickCreatePractice{color:white;background:var(--accent);border-color:var(--accent)}#practiceImportError:empty{display:none}
 /* App shell and compact navigation */
 :root{--ink:#172537;--muted:#526174;--line:#dce3ec;--paper:#fff;--bg:#f3f6fa;--accent:#19375c}
@@ -36,16 +36,16 @@ main{max-width:900px;padding:0 clamp(.75rem,3vw,1.5rem) 2rem}
 .sub-nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:.2rem 0;margin:.3rem 0 .5rem;border-bottom:1px solid var(--line)}
 .sub-nav button{font-size:.875rem;border-radius:.45rem}
 .sub-nav button[aria-pressed=true]{background:#e6eef9;color:var(--accent)}
-.game-nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:.65rem 0 .85rem}
+.game-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin:.65rem 0 .85rem}
 .panel{border-radius:.85rem;padding:clamp(.8rem,3vw,1.35rem)}
 .game-mode h3{margin:.2rem 0 .65rem}
-.timer-panel{margin:.4rem 0 .75rem;background:#edf3fa}
-.watch-panel{margin:.65rem 0 0}
+
+
 .scoreboard div{background:#19375c}
 .point-controls button{min-width:58px;min-height:48px;font-weight:750}
 .practice-primary-actions{margin:.65rem 0}
-.practice-primary-actions button,#generate,#timerStart{font-weight:650}
-#generate,#timerStart{background:var(--accent);color:#fff}
+.practice-primary-actions button,#generate{font-weight:650}
+#generate{background:var(--accent);color:#fff}
 #generate:disabled{opacity:.5}
 #participation summary{font-weight:700;padding:.6rem 0}
 #participation .touches{padding-bottom:.6rem}
@@ -84,7 +84,6 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 .practice-player-card summary{font-size:.875rem;padding:.2rem 0;min-height:32px}
 .practice-player-card fieldset{padding:.35rem 0 0}
 #playerExercise{max-width:30rem}
-#timerSegment{display:block}
 #rotationAlerts:empty{margin:0}
 #rotationAlerts p{margin:.3rem 0;padding:.35rem .55rem;border-radius:.4rem}
 .rotation-total{font-weight:700;font-variant-numeric:tabular-nums}
@@ -161,9 +160,8 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <details id="schedule" class="no-print season-schedule"><summary>Season schedule</summary><ul id="scheduleList"></ul></details>
 <div class="gamebar"><label>Saved games <select id="gameSelect"></select></label><button type="button" id="newGame">New game</button></div>
 <nav class="sub-nav game-nav" aria-label="Game day navigation">
-<button type="button" data-game-mode="clock" aria-pressed="true">Clock</button>
+<button type="button" data-game-mode="lineup" aria-pressed="true">Lineup</button>
 <button type="button" data-game-mode="score" aria-pressed="false">Score</button>
-<button type="button" data-game-mode="lineup" aria-pressed="false">Lineup</button>
 <button type="button" data-game-mode="details" aria-pressed="false">Details</button>
 </nav>
 <div class="game-mode" id="game-details" hidden>
@@ -171,19 +169,9 @@ input[type=text],textarea,select{border-color:#a6b4c3}
 <div id="gameFields" class="gamefields"></div>
 <div class="game-actions"><button type="button" id="gameComplete">Mark game complete</button><button type="button" id="gamePrint">Print game chart</button></div>
 </div>
-<div class="game-mode no-print" id="game-clock">
-<div class="timer-panel no-print" id="gameTimer"><h3>Rotation timer</h3>
-<div class="timer-settings"><label>Segment length <input id="timerLength" type="text" inputmode="decimal" placeholder="Minutes"></label><div><span id="timerSegment" class="small" hidden></span><strong id="timerTime">—</strong></div></div>
-<div class="game-actions timer-actions"><button type="button" id="timerStart">Start</button><button type="button" id="timerReset">Reset</button><button type="button" id="timerNext">Next segment</button><button type="button" id="timerNotify" hidden>Enable browser alerts</button></div>
-<p id="timerStatus" class="small" role="status"></p></div>
-<div class="watch-panel no-print"><h3>Playing-time watch</h3>
-<p class="small" id="watchContext"></p>
-<ul id="watchList" class="watch-list"></ul>
-<p class="small">Keep completed segments accurate in the chart. The watch list uses those marks to count who actually played.</p></div>
-</div>
-<div class="game-mode" id="game-lineup" hidden>
+<div class="game-mode" id="game-lineup">
 <h3>Equal playing time</h3>
-<p class="small no-print">Mark who’s available, then generate or adjust the rotation.</p>
+<p class="small no-print">Mark the five players on court for each segment. You can start from a generated rotation and adjust it as you go.</p>
 <div class="game-actions"><button type="button" id="generate">Generate rotation</button><button type="button" id="clearRotation">Clear rotation</button><button type="button" id="undoRotation" hidden>Undo clear</button></div>
 <p id="rotationTarget" class="small"></p><div id="rotationAlerts" class="small no-print" role="status"></div><p id="rotationCheck" class="small" aria-live="polite"></p>
 <div class="tablewrap"><table id="rotationTable"></table></div>
@@ -620,7 +608,6 @@ function renderGame() {
  }
  renderRotation();
  renderScore();
- loadGameTimer();
  updateCompletionButtons();
 }
 function addCell(row, child, className = '') {
@@ -664,7 +651,7 @@ function renderRotation() {
   jersey.style.minWidth = '3rem';
   jersey.value = player.jersey || data[(index + 1) + '-jersey'] || '';
   jersey.setAttribute('aria-label', 'Game player ' + (index + 1) + ' jersey number');
-  jersey.addEventListener('input', () => { player.jersey = jersey.value; save((index + 1) + '-jersey', jersey.value); persistGame(); renderScore(); renderPlayingTimeWatch(); });
+  jersey.addEventListener('input', () => { player.jersey = jersey.value; save((index + 1) + '-jersey', jersey.value); persistGame(); renderScore(); });
   addCell(row, jersey);
   const attendance = document.createElement('input');
   attendance.type = 'checkbox';
@@ -754,7 +741,6 @@ function updateCounts() {
  else if (outside) check.textContent = 'Five on court each segment, but some player totals are outside the playing-time target.';
  else check.textContent = 'Balanced rotation · five on court each segment, and every player meets the target.';
  check.classList.toggle('count-warning', anyAssigned && available.length >= 5 && (unevenSegments.length > 0 || outside));
- renderPlayingTimeWatch();
 }
 document.querySelector('#generate').addEventListener('click', () => {
  const roster = currentGame.players;
@@ -907,171 +893,6 @@ document.querySelector('#rosterImport').addEventListener('change', async event =
   event.target.value = '';
  }
 });
-const timer = document.querySelector('#gameTimer');
-const timerLength = document.querySelector('#timerLength');
-const timerStart = document.querySelector('#timerStart');
-const timerStatus = document.querySelector('#timerStatus');
-const notifyButton = document.querySelector('#timerNotify');
-let audio;
-const supportsNotifications = 'Notification' in window && typeof window.Notification.requestPermission === 'function';
-notifyButton.hidden = !supportsNotifications;
-function timerForGame() {
- return currentGame.timer ||= { minutes:'', segment:null, remaining:null, end:null, finished:false };
-}
-function completedClockSegments(clock) {
- return Math.max(clock?.completedSegments || 0,(clock?.segment ?? 0) + Number(Boolean(clock?.finished)));
-}
-function segmentLabel(segment) {
- return 'Q' + (Math.floor(segment / 2) + 1) + ' · Segment ' + (segment % 2 + 1);
-}
-function renderPlayingTimeWatch() {
- const list = document.querySelector('#watchList');
- const context = document.querySelector('#watchContext');
- const clock = timerForGame();
- const available = currentGame.players.map((player,index) => ({player,index})).filter(({player}) => player.present);
- list.replaceChildren();
- if (available.length < 5) {
-  context.textContent = 'Mark at least five players available to see the playing-time limit.';
-  return;
- }
- const cap = Math.ceil(40 / available.length);
- const thisSegment = clock.segment === null ? 'No active segment' : segmentLabel(clock.segment);
- context.textContent = thisSegment + ' · Maximum ' + cap + ' of 8 segments per player for this roster size.';
- const usedThrough = completedClockSegments(clock);
- const entries = available.map(({player,index}) => {
-  const played = player.segments.slice(0,usedThrough).filter(Boolean).length;
-  const inLineup = clock.segment !== null && clock.segment >= usedThrough && !clock.finished && player.segments[clock.segment];
-  const after = played + Number(inLineup);
-  return {index,played,inLineup,after};
- }).sort((a,b) => b.after - a.after || b.played - a.played || a.index - b.index);
- for (const {index,played,inLineup,after} of entries) {
-  const item = document.createElement('li');
-  const info = document.createElement('div');
-  const name = document.createElement('strong');
-  name.textContent = playerName(index);
-  const tally = document.createElement('small');
-  tally.textContent = played + ' played' + (inLineup ? ' · ' + after + '/' + cap + ' after this segment' : ' · limit ' + cap);
-  info.append(name,tally);
-  const status = document.createElement('span');
-  status.className = 'watch-status';
-  if (played > cap) { status.textContent = 'Over limit'; status.classList.add('over'); }
-  else if (after > cap) { status.textContent = 'Sit this segment'; status.classList.add('over'); }
-  else if (played === cap) { status.textContent = 'At limit'; status.classList.add('warn'); }
-  else if (inLineup && after === cap) { status.textContent = 'Last segment'; status.classList.add('warn'); }
-  else if (cap - after === 1) { status.textContent = '1 left'; status.classList.add('warn'); }
-  else status.textContent = (cap - after) + ' left';
-  item.append(info,status);
-  list.append(item);
- }
-}
-function loadGameTimer() {
- timerLength.value = timerForGame().minutes;
- timerStatus.textContent = '';
- refreshTimer();
- renderPlayingTimeWatch();
-}
-function refreshTimer() {
- if (!currentGame) return;
- const clock = timerForGame();
- let remaining = clock.end ? Math.max(0, clock.end - Date.now()) : clock.remaining;
- if (clock.end && remaining === 0) {
-  clock.end = null;
-  clock.remaining = 0;
-  clock.finished = true;
-  clock.completedSegments = completedClockSegments(clock);
-  persistGame();
-  buzz();
-  renderPlayingTimeWatch();
- }
- if (remaining === null && Number(clock.minutes) > 0) remaining = Number(clock.minutes) * 60000;
- const seconds = Math.ceil((remaining || 0) / 1000);
- document.querySelector('#timerTime').textContent = remaining === null ? '—' : Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
- const label = document.querySelector('#timerSegment');
- label.hidden = clock.segment === null;
- label.textContent = label.hidden ? '' : segmentLabel(clock.segment);
- timer.classList.toggle('expired', clock.finished);
- timerStart.textContent = clock.end ? 'Pause' : clock.remaining && !clock.finished ? 'Resume' : 'Start';
- timerLength.disabled = Boolean(clock.end);
- document.querySelector('#timerNext').disabled = clock.segment === null || clock.segment === 7 || Boolean(clock.end);
- if (clock.finished) timerStatus.textContent = clock.segment === 7 ? 'Final segment complete.' : 'Time to rotate.';
-}
-function buzz() {
- if (audio?.state === 'running') {
-  const tone = audio.createOscillator();
-  const gain = audio.createGain();
-  tone.frequency.value = 660;
-  tone.connect(gain).connect(audio.destination);
-  gain.gain.setValueAtTime(.20,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime + .65);
-  tone.start();
-  tone.stop(audio.currentTime + .65);
- }
- if (supportsNotifications && Notification.permission === 'granted') {
-  try { new Notification('Courtside timer', {body:'The rotation segment is complete.'}); } catch {}
- }
-}
-timerLength.addEventListener('input', () => {
- const clock = timerForGame();
- clock.completedSegments = completedClockSegments(clock);
- clock.minutes = timerLength.value;
- clock.remaining = null;
- clock.finished = false;
- timerStatus.textContent = '';
- persistGame();
- refreshTimer();
- renderPlayingTimeWatch();
-});
-timerStart.addEventListener('click', () => {
- const clock = timerForGame();
- if (clock.end) {
-  clock.remaining = Math.max(1, clock.end - Date.now());
-  clock.end = null;
- } else {
-  const duration = Number(clock.minutes);
-  if (!(duration >= .01 && duration <= 60)) {
-   timerStatus.textContent = 'Enter a segment length between 0.01 and 60 minutes.';
-   return;
-  }
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (Audio) {
-   audio ||= new Audio();
-   audio.resume().catch(() => {});
-  }
-  clock.completedSegments = completedClockSegments(clock);
-  clock.segment ??= Math.min(clock.completedSegments,7);
-  clock.end = Date.now() + (clock.remaining || duration * 60000);
-  clock.finished = false;
- }
- timerStatus.textContent = '';
- persistGame();
- refreshTimer();
- renderPlayingTimeWatch();
-});
-function prepareTimer(segment) {
- const clock = timerForGame();
- clock.completedSegments = completedClockSegments(clock);
- clock.segment = segment;
- clock.end = null;
- clock.remaining = null;
- clock.finished = false;
- timerStatus.textContent = '';
- persistGame();
- refreshTimer();
- renderPlayingTimeWatch();
-}
-document.querySelector('#timerReset').addEventListener('click', () => prepareTimer(null));
-document.querySelector('#timerNext').addEventListener('click', () => prepareTimer(timerForGame().segment + 1));
-notifyButton.addEventListener('click', async () => {
- try {
-  const permission = await Notification.requestPermission();
-  timerStatus.textContent = permission === 'granted'
-   ? 'Browser alerts enabled where supported. Keep the page open during play.'
-   : 'Browser alerts unavailable. The in-page timer and buzzer are still available.';
- } catch {
-  timerStatus.textContent = 'Browser alerts unavailable. Keep this page open for the buzzer.';
- }
-});
-setInterval(refreshTimer, 200);
 const editor = document.querySelector('#practiceEditor');
 const draftRoot = document.querySelector('#practiceDraft');
 const draftStatus = document.querySelector('#draftStatus');
@@ -1345,6 +1166,9 @@ function scoreTotals(game) {
   return totals;
  },{us:0,them:0,players:Array(7).fill(0)});
 }
+function recordedClockSegments(clock) {
+ return Math.max(clock?.completedSegments || 0,(clock?.segment ?? 0) + Number(Boolean(clock?.finished)));
+}
 function renderGameHistory(game) {
  const selected = historyBlock(historyReport,game.opponent ? 'vs. ' + game.opponent : 'Game ' + game.number);
  const schedule = gameScheduleLabel(game);
@@ -1352,18 +1176,20 @@ function renderGameHistory(game) {
  const recorded = scoreTotals(game);
  const complete = gameCompleted(game);
  const assigned = game.players.filter(player => player.present).reduce((sum,player) => sum + total(player),0);
- const periods = complete ? 8 : completedClockSegments(game.timer);
+ const periods = complete ? 8 : recordedClockSegments(game.timer);
  historyMetrics(selected,[
   ['Game status',complete ? 'Completed' : periods || game.events?.length ? 'In progress' : 'Scheduled'],
   ['Score',complete && game.score ? game.score : game.events?.length ? recorded.us + '–' + recorded.them : game.score || '—'],
-  ['Completed segments',periods + '/8'],
+  ['Completed segments',complete || periods ? periods + '/8' : '—'],
   ['Lineup spots marked',assigned + '/40']
  ]);
- if (!complete) historyText(selected,'Player totals below include completed timer segments only. Mark the game complete after confirming the chart matches who played.','small');
+ if (!complete) historyText(selected,periods
+  ? 'Segments played shows the completed segments recorded earlier. Check the lineup chart before marking the game complete.'
+  : 'Segments marked shows your lineup entries. When the game ends, confirm who played and mark it complete.','small');
  historyTable(selected,['Player','Points logged','Segments played','Segments marked'],game.players.map((player,index) => [
   player.name || data[(index + 1) + '-name'] || 'Player ' + (index + 1),
   recorded.players[index],
-  player.present ? player.segments.slice(0,periods).filter(Boolean).length : 'Absent',
+  player.present ? (periods ? player.segments.slice(0,periods).filter(Boolean).length : '—') : 'Absent',
   player.present ? total(player) : '—'
  ]));
  openRecordButton(selected,'Open game',() => {
