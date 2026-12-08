@@ -48,6 +48,7 @@ main{max-width:900px;padding:0 clamp(.75rem,3vw,1.5rem) 2rem}
 #generate{background:var(--accent);color:#fff}
 #generate:disabled{opacity:.5}
 #participation summary{font-weight:700;padding:.6rem 0}
+#drills > #participation{margin:0 0 .65rem;padding-top:0;border-top:0}
 #participation .touches{padding-bottom:.6rem}
 .drill{padding:.52rem 0}
 .drill summary{font-size:.95rem}
@@ -368,9 +369,12 @@ function renderPractice() {
  updatePracticeFields();
  updateCompletionButtons();
  const list = document.querySelector('#drills');
+ const participation = document.querySelector('#participation');
+ participation.remove();
  list.replaceChildren();
+ const scrimmageIndex = steps.findIndex(([,title]) => /\bscrimmage\b/i.test(title));
  const updateProgress = () => {
-  const count = list.querySelectorAll('input:checked').length;
+  const count = list.querySelectorAll(':scope > .drill > input:checked').length;
   document.querySelector('#progress').textContent = count + ' of ' + steps.length + ' activities complete';
  };
  steps.map(englishPracticeStep).forEach(([time,title,how,cue,watch], index) => {
@@ -398,7 +402,9 @@ function renderPractice() {
   check.checked = data[key] === true;
   check.addEventListener('change', () => { save(key, check.checked); updateProgress(); });
   list.append(row);
+  if (index === scrimmageIndex) list.append(participation);
  });
+ if (scrimmageIndex === -1) document.querySelector('#timeline').append(participation);
  updateProgress();
  renderParticipation();
 }
